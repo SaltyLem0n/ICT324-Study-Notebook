@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ICT 324 Data Mining Exam Prep Study Hub (Days 09-13): interactive micro-lessons, step-by-step calculation labs, searchable formulas & AI Studio operators, active recall quiz, and printable A4 cheat sheet.">
-  <title>ICT 324 · Data Mining Exam Study Hub | DataQuest</title>
+  <meta name="description" content="ICT 324 Data Mining dark-theme study notebook (Days 09-13): handwritten-style notes, interactive calculation labs, searchable formulas & AI Studio operators, active recall quiz, and printable A4 cheat sheet.">
+  <title>ICT 324 · Data Mining Study Notebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="smart-search.js" defer></script>
   <script src="dm-math.js" defer></script>
@@ -15,14 +18,14 @@
   <header>
     <div class="wrap">
       <div class="brand-group">
-        <a class="brand" href="#top" id="brand-home">DATA<span>QUEST</span></a>
-        <span class="brand-sub" data-i18n="brandSub">ICT 324 · Data Mining Exam Prep</span>
+        <a class="brand" href="#top" id="brand-home">✦ ICT 324 <span>Study Notebook</span></a>
+        <span class="brand-sub" data-i18n="brandSub">Data Mining · Days 09–13</span>
       </div>
       <div class="top-links">
         <button id="dash-btn" type="button" class="small" data-i18n="dashBtn">Dashboard</button>
         <button id="back-btn" type="button" class="small" data-i18n="backBtn">← Back</button>
         <button id="lang-toggle" type="button" class="small">TH / EN</button>
-        <a class="button small" href="cheatsheet.html" target="_blank" rel="noopener">Cheat Sheet HTML</a>
+        <a class="button small" href="cheatsheet.html" target="_blank" rel="noopener">Cheat Sheet</a>
         <a class="button small primary" href="ICT324_A4_CheatSheet.pdf" target="_blank" rel="noopener" data-i18n="cheatBtn">A4 Cheat Sheet PDF ↗</a>
       </div>
     </div>
@@ -31,18 +34,19 @@
   <main class="wrap" id="top">
     <section class="hero">
       <div>
-        <div class="eyebrow" data-i18n="heroEyebrow">ICT 324 / Days 09–13 · Final Exam Study Hub</div>
-        <h1 data-i18n-html="heroTitle">Master every formula.<br>Practice every algorithm.</h1>
-        <p data-i18n="heroDesc">Interactive study hub for RFM Customer Segmentation, Classification (Decision Tree, Naïve Bayes, k-NN), Trustworthy Evaluation (Leakage, Nested CV, Imbalance, Paired t-Test), and Clustering (k-Means, Hierarchical, DBSCAN).</p>
+        <div class="note-kicker" data-i18n="heroEyebrow">ICT 324 · Final Exam Notebook (Days 09–13)</div>
+        <h1 data-i18n-html="heroTitle">Cozy notes for every formula.<br>Practice every algorithm by hand.</h1>
+        <p data-i18n="heroDesc">Your midnight study notebook for RFM Customer Segmentation, Classification (Decision Tree, Naïve Bayes, k-NN), Trustworthy Evaluation (Leakage, Nested CV, Imbalance, Paired t-Test), and Clustering (k-Means, Hierarchical, DBSCAN).</p>
         <div class="stats">
-          <span><strong id="stat-lessons">0 / 12</strong> lessons reviewed</span>
-          <span><strong id="stat-mastered">0 / 32</strong> quiz mastered</span>
-          <span><strong id="stat-revisit">0</strong> in revisit list</span>
-          <span><strong>5 Days</strong> + Day 13 Worksheet covered</span>
+          <span class="stat-pill"><strong id="stat-lessons">0 / 12</strong> lessons read</span>
+          <span class="stat-pill"><strong id="stat-mastered">0 / 32</strong> quiz mastered</span>
+          <span class="stat-pill"><strong id="stat-revisit">0</strong> to revisit</span>
+          <span class="stat-pill"><strong>5 Days</strong> + Worksheet</span>
         </div>
       </div>
-      <aside class="hero-note">
-        <div class="eyebrow">Exam Coverage (Dr. Kritsada Sriphaew)</div>
+      <aside class="hero-note sticky-note">
+        <div class="tape" aria-hidden="true"></div>
+        <div class="sticky-title">Exam Scope · Dr. Kritsada</div>
         <p><strong>Day 09:</strong> CRISP-DM (ABT), Segmentation Mixture, RFM Quintiles &amp; <code>(6−R)</code>.</p>
         <p><strong>Day 10–11:</strong> Confusion Matrix, Lift, ROC/AUC, Entropy/Gain, Naïve Bayes (+Laplace), k-NN Scaling.</p>
         <p><strong>Day 12:</strong> Leakage-safe CV, Nested CV Fits, Class Weights, SMOTE, Cost Threshold, Paired t-Test.</p>
@@ -51,11 +55,11 @@
     </section>
 
     <div class="toolbar">
-      <nav class="tabs" aria-label="Study sections">
-        <button id="tab-lessons" type="button" data-view="lessons" class="active" data-i18n="tabLessons">01 · Micro-Lessons (Days 09–13)</button>
-        <button id="tab-labs" type="button" data-view="labs" data-i18n="tabLabs">02 · Interactive Math Labs</button>
-        <button id="tab-ref" type="button" data-view="ref" data-i18n="tabRef">03 · Formulas, AI Studio &amp; Scratchpad</button>
-        <button id="tab-quiz" type="button" data-view="quiz" data-i18n="tabQuiz">04 · Active Recall &amp; Revisit List</button>
+      <nav class="tabs" aria-label="Notebook divider tabs">
+        <button id="tab-lessons" type="button" data-view="lessons" class="tab-peach active" data-i18n="tabLessons">Lessons (Days 09–13)</button>
+        <button id="tab-labs" type="button" data-view="labs" class="tab-mint" data-i18n="tabLabs">Math Labs</button>
+        <button id="tab-ref" type="button" data-view="ref" class="tab-lavender" data-i18n="tabRef">Formulas &amp; Scratchpad</button>
+        <button id="tab-quiz" type="button" data-view="quiz" class="tab-butter" data-i18n="tabQuiz">Practice Quiz &amp; Revisit</button>
       </nav>
       <div class="tools">
         <button id="print-blank" type="button" class="small" data-i18n="printBlank">Print blank worksheet</button>
@@ -85,7 +89,7 @@
 
       <!-- LAB 1: RFM -->
       <div id="lab-rfm" class="lab-pane panel">
-        <div class="eyebrow">Day 09 · Customer Segmentation</div>
+        <div class="note-kicker">Day 09 · Customer Segmentation</div>
         <h2>RFM 3-Digit Score &amp; Segment Simulator</h2>
         <p class="muted">Test how Turbo Prep's quintile bins (1–5) convert to <code>RFM_score = (6 - [Recency])*100 + [Frequency]*10 + [Monetary]</code> and map to business actions.</p>
         <div class="grid-3">
@@ -113,7 +117,7 @@
 
       <!-- LAB 2: CONFUSION MATRIX, LIFT, CLASS WEIGHTS, SMOTE, COST THRESHOLD -->
       <div id="lab-confusion" class="lab-pane panel" hidden>
-        <div class="eyebrow">Days 10 &amp; 12 · Classification Evaluation &amp; Imbalance</div>
+        <div class="note-kicker">Days 10 &amp; 12 · Classification Evaluation &amp; Imbalance</div>
         <h2>Confusion Matrix, Lift &amp; Imbalance Toolkit</h2>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem">
           <button type="button" class="small" data-cm-preset="24,12,16,148">Preset: Day 10 Slide 18 (200 patients)</button>
@@ -128,7 +132,7 @@
         </div>
         <div id="cm-output" style="margin-top:1rem"></div>
 
-        <hr style="border:0;border-top:1px solid var(--line);margin:1.3rem 0">
+        <hr class="notebook-rule">
         <h3>Day 12 Imbalance Calculators: Class Weights, Cost Threshold &amp; SMOTE</h3>
         <div class="grid-3">
           <div class="metric-card">
@@ -161,7 +165,7 @@
 
       <!-- LAB 3: ENTROPY & INFORMATION GAIN -->
       <div id="lab-entropy" class="lab-pane panel" hidden>
-        <div class="eyebrow">Days 10 &amp; 11 · Decision Tree Hand Computation</div>
+        <div class="note-kicker">Days 10 &amp; 11 · Decision Tree Hand Computation</div>
         <h2>Entropy &amp; Information Gain Calculator</h2>
         <p class="muted">Enter branches as <code>Name: yes, no</code> (one per line) or load any course slide example.</p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem">
@@ -172,7 +176,7 @@
           <button type="button" class="small" data-ig-preset="age_right_credit">Day 11: Age &gt; 40 → Credit (0.971)</button>
         </div>
         <label for="ig-input">Branch Class Counts (format: <code>BranchName: yesCount, noCount</code>)</label>
-        <textarea id="ig-input" rows="4" style="width:100%;background:#0b1425;color:#edf3ff;border:1px solid #485b78;border-radius:8px;padding:.6rem;font-family:Consolas,monospace">sunny: 2, 3
+        <textarea id="ig-input" rows="4" class="notebook-textarea">sunny: 2, 3
 overcast: 4, 0
 rainy: 3, 2</textarea>
         <div id="ig-output" style="margin-top:1rem"></div>
@@ -180,12 +184,12 @@ rainy: 3, 2</textarea>
 
       <!-- LAB 4: NAIVE BAYES + LAPLACE -->
       <div id="lab-nb" class="lab-pane panel" hidden>
-        <div class="eyebrow">Days 10 &amp; 11 · Probabilistic Classifier</div>
+        <div class="note-kicker">Days 10 &amp; 11 · Probabilistic Classifier</div>
         <h2>Naïve Bayes (+ Laplace Smoothing) Interactive Solver</h2>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.9rem">
           <button type="button" class="small active" data-nb-dataset="weather">Dataset: Weather (Day 10/11 Demo 1)</button>
           <button type="button" class="small" data-nb-dataset="computer">Dataset: Buys Computer (Day 11 Demo 2)</button>
-          <label style="display:inline-flex;align-items:center;gap:.4rem;margin:0;color:var(--text)">
+          <label style="display:inline-flex;align-items:center;gap:.4rem;margin:0;color:var(--ink)">
             <input id="nb-laplace" type="checkbox" checked style="width:auto"> Enable Laplace (+1) Smoothing
           </label>
         </div>
@@ -196,12 +200,12 @@ rainy: 3, 2</textarea>
 
       <!-- LAB 5: k-NN SCALE + NESTED CV + PAIRED t-TEST -->
       <div id="lab-eval" class="lab-pane panel" hidden>
-        <div class="eyebrow">Days 10 &amp; 12 · Scaling, Nested CV &amp; Statistical Comparison</div>
+        <div class="note-kicker">Days 10 &amp; 12 · Scaling, Nested CV &amp; Statistical Comparison</div>
         <h2>k-NN Normalization, Nested CV Fits &amp; Paired t-Test</h2>
         <div class="grid-2">
           <div class="metric-card">
             <div class="m-label">Day 10 Slide 34 · Why Normalization Matters (k-NN)</div>
-            <p class="muted" style="font-size:.82rem">Query: Age 30, Income 40,000 (Age range 20–70, Income range 20k–100k)</p>
+            <p class="muted" style="font-size:.86rem">Query: Age 30, Income 40,000 (Age range 20–70, Income range 20k–100k)</p>
             <div class="grid-2" style="gap:.5rem">
               <div><label for="knn-q-age">Query Age</label><input id="knn-q-age" type="number" value="30"></div>
               <div><label for="knn-q-inc">Query Income</label><input id="knn-q-inc" type="number" value="40000"></div>
@@ -239,7 +243,7 @@ rainy: 3, 2</textarea>
 
       <!-- LAB 6: CLUSTERING (k-MEANS + SILHOUETTE + HIERARCHICAL 1D) -->
       <div id="lab-cluster" class="lab-pane panel" hidden>
-        <div class="eyebrow">Day 13 + Exercise Worksheet · Unsupervised Clustering</div>
+        <div class="note-kicker">Day 13 + Exercise Worksheet · Unsupervised Clustering</div>
         <h2>2D k-Means + Silhouette &amp; 1D Hierarchical Linkage Solver</h2>
         <div class="grid-2">
           <div>
@@ -269,9 +273,9 @@ rainy: 3, 2</textarea>
     <!-- VIEW 3: REFERENCE TABLES & SCRATCHPAD -->
     <section id="view-ref" class="view" hidden>
       <div class="panel">
-        <div class="eyebrow">Searchable via smart-search.js</div>
+        <div class="note-kicker">Quick Lookup · Powered by smart-search.js</div>
         <h2>Master Formula &amp; AI Studio Operator Reference</h2>
-        <label for="ref-search">Filter all formulas, operators, and algorithms (multi-keyword supported, e.g. <code>laplace</code>, <code>day 12</code>, <code>k-means</code>)</label>
+        <label for="ref-search">Filter all formulas, operators, and algorithms (try <code>laplace</code>, <code>day 12</code>, <code>k-means</code>)</label>
         <input id="ref-search" type="text" placeholder="Type keywords to filter all 3 tables below...">
       </div>
 
@@ -306,13 +310,13 @@ rainy: 3, 2</textarea>
       </div>
 
       <div class="panel">
-        <div class="eyebrow">Practice Workspace</div>
-        <h3>4. Digital Calculation Scratchpad</h3>
+        <div class="note-kicker">Dot-Grid Scratch Paper</div>
+        <h3>4. Handwritten Calculation Scratchpad</h3>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;align-items:center">
-          <button type="button" class="small active" id="pad-pen">Pen (Cyan)</button>
-          <button type="button" class="small" id="pad-amber">Highlight (Amber)</button>
+          <button type="button" class="small active" id="pad-pen">Peach Gel Pen</button>
+          <button type="button" class="small" id="pad-amber">Butter Highlighter</button>
           <button type="button" class="small" id="pad-eraser">Eraser</button>
-          <button type="button" class="small" id="pad-clear">Clear Canvas</button>
+          <button type="button" class="small" id="pad-clear">Clear Page</button>
         </div>
         <canvas id="scratchpad-canvas" width="1100" height="300"></canvas>
       </div>
@@ -321,8 +325,8 @@ rainy: 3, 2</textarea>
     <!-- VIEW 4: ACTIVE RECALL QUIZ -->
     <section id="view-quiz" class="view" hidden>
       <div class="panel">
-        <div class="eyebrow">Evidence-Based Active Recall · 32 Questions</div>
-        <h2>Exam Practice Quiz &amp; Revisit List</h2>
+        <div class="note-kicker">Active Recall · 32 Exam Questions</div>
+        <h2>Practice Quiz &amp; Revisit List</h2>
         <div class="quiz-filters">
           <button type="button" class="small active" data-qday="ALL">All Days (32)</button>
           <button type="button" class="small" data-qday="Day 09">Day 09 (6)</button>
@@ -343,7 +347,7 @@ rainy: 3, 2</textarea>
 
   <footer>
     <div class="wrap">
-      <strong>ICT 324 DataQuest</strong> · Built from course slides (Days 09–13 &amp; Day 13 Exercise Worksheet, Dr. Kritsada Sriphaew, RSU). Zero-build static site ready for offline study &amp; GitHub Pages.
+      <strong>✦ ICT 324 Study Notebook</strong> · Built from course slides (Days 09–13 &amp; Day 13 Exercise Worksheet, Dr. Kritsada Sriphaew, RSU). Midnight dot-grid edition.
     </div>
   </footer>
 </body>

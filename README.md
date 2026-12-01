@@ -1,6 +1,6 @@
-# ICT 324 · DataQuest (Data Mining Exam Study Hub)
+# ✦ ICT 324 · Data Mining Study Notebook
 
-Interactive zero-build exam preparation website and 1-page A4 printable cheat sheet for **ICT 324 Data Mining (Days 09–13)**.
+Cozy midnight dot-grid notebook website (with handwritten fonts) and 1-page A4 printable cheat sheet for **ICT 324 Data Mining (Days 09–13)**.
 
 ## Contents
 - `index.html` — Main interactive study hub (12 micro-lessons, 6 live calculation labs, searchable formulas/AI Studio operators, digital scratchpad, and 32 active-recall quiz questions with EN/TH toggle).

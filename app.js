@@ -388,7 +388,7 @@ class DataQuestApp {
     document.getElementById("rfm-output").innerHTML = `
       <div class="grid-3">
         <div class="metric-card"><div class="m-label">3-Digit RFM Score</div><div class="m-val">${res.code}</div><div class="m-sub">R=${res.R} (from 6−${res.rawRecencyBin}), F=${res.F}, M=${res.M}</div></div>
-        <div class="metric-card"><div class="m-label">Assigned Segment</div><div class="m-val" style="color:var(--green)">${res.segment}</div><div class="m-sub">Top-to-bottom rule match</div></div>
+        <div class="metric-card"><div class="m-label">Assigned Segment</div><div class="m-val" style="color:var(--mint)">${res.segment}</div><div class="m-sub">Top-to-bottom rule match</div></div>
         <div class="metric-card"><div class="m-label">Recommended Action</div><div style="font-size:.9rem;margin-top:.3rem">${res.action}</div></div>
       </div>
       <div class="step-box">Formula: ${res.formula}</div>
@@ -406,9 +406,9 @@ class DataQuestApp {
     document.getElementById("cm-output").innerHTML = `
       <div class="grid-4">
         <div class="metric-card"><div class="m-label">Accuracy</div><div class="m-val">${pct(m.accuracy)}</div><div class="m-sub">Baseline: ${pct(m.baselineAcc)}</div></div>
-        <div class="metric-card"><div class="m-label">Precision (Pos)</div><div class="m-val" style="color:var(--purple)">${pct(m.precision)}</div><div class="m-sub">${m.TP} / (${m.TP}+${m.FP})</div></div>
-        <div class="metric-card"><div class="m-label">Recall / TPR</div><div class="m-val" style="color:var(--green)">${pct(m.recall)}</div><div class="m-sub">${m.TP} / (${m.TP}+${m.FN})</div></div>
-        <div class="metric-card"><div class="m-label">F1-Measure</div><div class="m-val" style="color:var(--amber)">${pct(m.f1)}</div><div class="m-sub">FPR = ${pct(m.fpr)}</div></div>
+        <div class="metric-card"><div class="m-label">Precision (Pos)</div><div class="m-val" style="color:var(--lavender)">${pct(m.precision)}</div><div class="m-sub">${m.TP} / (${m.TP}+${m.FP})</div></div>
+        <div class="metric-card"><div class="m-label">Recall / TPR</div><div class="m-val" style="color:var(--mint)">${pct(m.recall)}</div><div class="m-sub">${m.TP} / (${m.TP}+${m.FN})</div></div>
+        <div class="metric-card"><div class="m-label">F1-Measure</div><div class="m-val" style="color:var(--butter)">${pct(m.f1)}</div><div class="m-sub">FPR = ${pct(m.fpr)}</div></div>
       </div>
       <div class="step-box">Total = ${m.total} (Actual +: ${m.actualPos}, Actual −: ${m.actualNeg})
 Accuracy  = (${m.TP} + ${m.TN}) / ${m.total} = ${pct(m.accuracy)}  (Lazy Majority Baseline = ${pct(m.baselineAcc)})
@@ -455,8 +455,8 @@ F1        = 2 · P · R / (P + R) = ${pct(m.f1)}   |   FPR = ${m.FP}/(${m.FP}+${
     document.getElementById("ig-output").innerHTML = `
       <div class="grid-3">
         <div class="metric-card"><div class="m-label">Parent Entropy H(D)</div><div class="m-val">${res.parentEntropy.toFixed(3)}</div><div class="m-sub">Counts [${res.parentCounts.join(", ")}], n=${res.totalSamples}</div></div>
-        <div class="metric-card"><div class="m-label">Weighted Info After</div><div class="m-val" style="color:var(--purple)">${res.weightedEntropy.toFixed(3)}</div><div class="m-sub">bits</div></div>
-        <div class="metric-card"><div class="m-label">Information Gain</div><div class="m-val" style="color:var(--green)">${res.gain.toFixed(3)}</div><div class="m-sub">H(D) − Info_after</div></div>
+        <div class="metric-card"><div class="m-label">Weighted Info After</div><div class="m-val" style="color:var(--lavender)">${res.weightedEntropy.toFixed(3)}</div><div class="m-sub">bits</div></div>
+        <div class="metric-card"><div class="m-label">Information Gain</div><div class="m-val" style="color:var(--mint)">${res.gain.toFixed(3)}</div><div class="m-sub">H(D) − Info_after</div></div>
       </div>
       <div class="step-box">Before split: H([${res.parentCounts.join(", ")}]) = ${res.parentEntropy.toFixed(3)} bits\nBranches:\n${branchLines}\nInfo after = ${res.weightedEntropy.toFixed(3)} bits\nGain = ${res.parentEntropy.toFixed(3)} − ${res.weightedEntropy.toFixed(3)} = ${res.gain.toFixed(3)} bits</div>
     `;
@@ -517,9 +517,9 @@ F1        = 2 · P · R / (P + R) = ${pct(m.f1)}   |   FPR = ${m.FP}/(${m.FP}+${
 
     document.getElementById("nb-output").innerHTML = `
       <div class="grid-3">
-        <div class="metric-card"><div class="m-label">Predicted Class</div><div class="m-val" style="color:var(--green)">${res.predicted.toUpperCase()}</div><div class="m-sub">${useLaplace ? "Laplace (+1) ON" : "No Laplace (raw counts)"}</div></div>
+        <div class="metric-card"><div class="m-label">Predicted Class</div><div class="m-val" style="color:var(--mint)">${res.predicted.toUpperCase()}</div><div class="m-sub">${useLaplace ? "Laplace (+1) ON" : "No Laplace (raw counts)"}</div></div>
         <div class="metric-card"><div class="m-label">P(Yes)</div><div class="m-val">${(res.classes.yes.posterior * 100).toFixed(1)}%</div><div class="m-sub">L = ${res.classes.yes.likelihood.toFixed(4)}</div></div>
-        <div class="metric-card"><div class="m-label">P(No)</div><div class="m-val" style="color:var(--purple)">${(res.classes.no.posterior * 100).toFixed(1)}%</div><div class="m-sub">L = ${res.classes.no.likelihood.toFixed(4)}</div></div>
+        <div class="metric-card"><div class="m-label">P(No)</div><div class="m-val" style="color:var(--lavender)">${(res.classes.no.posterior * 100).toFixed(1)}%</div><div class="m-sub">L = ${res.classes.no.likelihood.toFixed(4)}</div></div>
       </div>
       <div class="step-box">${lines}</div>
     `;
@@ -580,20 +580,20 @@ F1        = 2 · P · R / (P + R) = ${pct(m.f1)}   |   FPR = ${m.FP}/(${m.FP}+${
     const sx = x => pad + (x / maxX) * (w - pad * 1.6);
     const sy = y => h - pad - (y / maxY) * (h - pad * 1.6);
 
-    const colors = { 1: "#69e0ed", 2: "#a99cff" };
+    const colors = { 1: "#ffb3c1", 2: "#95e8c8" };
     let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="240" role="img" aria-label="k-Means 2D scatter plot">`;
-    svg += `<line x1="${pad}" y1="${h - pad}" x2="${w - 15}" y2="${h - pad}" stroke="#334766" stroke-width="1.5"/>`;
-    svg += `<line x1="${pad}" y1="${h - pad}" x2="${pad}" y2="15" stroke="#334766" stroke-width="1.5"/>`;
+    svg += `<line x1="${pad}" y1="${h - pad}" x2="${w - 15}" y2="${h - pad}" stroke="#41395c" stroke-width="1.5"/>`;
+    svg += `<line x1="${pad}" y1="${h - pad}" x2="${pad}" y2="15" stroke="#41395c" stroke-width="1.5"/>`;
 
     res.finalAssignments.forEach(pt => {
       const cx = sx(pt.x), cy = sy(pt.y);
       svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="${colors[pt.cluster]}" />`;
-      svg += `<text x="${cx + 9}" y="${cy + 4}" fill="#edf3ff" font-size="11" font-family="Consolas,monospace">${pt.id}(${pt.x},${pt.y})</text>`;
+      svg += `<text x="${cx + 9}" y="${cy + 4}" fill="#f4f0fb" font-size="11" font-family="JetBrains Mono,monospace">${pt.id}(${pt.x},${pt.y})</text>`;
     });
     res.finalCentroids.forEach(c => {
       const cx = sx(c.x), cy = sy(c.y);
-      svg += `<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="none" stroke="#edc27a" stroke-width="2.2" transform="rotate(45 ${cx} ${cy})"/>`;
-      svg += `<text x="${cx - 18}" y="${cy - 10}" fill="#edc27a" font-size="10" font-family="Consolas,monospace">C${c.cluster}(${c.x.toFixed(2)},${c.y.toFixed(2)})</text>`;
+      svg += `<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="none" stroke="#ffe69a" stroke-width="2.2" transform="rotate(45 ${cx} ${cy})"/>`;
+      svg += `<text x="${cx - 18}" y="${cy - 10}" fill="#ffe69a" font-size="10" font-family="JetBrains Mono,monospace">C${c.cluster}(${c.x.toFixed(2)},${c.y.toFixed(2)})</text>`;
     });
     svg += `</svg>`;
     document.getElementById("km-svg").innerHTML = svg;
@@ -688,13 +688,13 @@ F1        = 2 · P · R / (P + R) = ${pct(m.f1)}   |   FPR = ${m.FP}/(${m.FP}+${
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       if (mode === "eraser") {
-        ctx.strokeStyle = "#070d18";
+        ctx.strokeStyle = "#14111f";
         ctx.lineWidth = 18;
       } else if (mode === "amber") {
-        ctx.strokeStyle = "rgba(237, 194, 122, 0.55)";
+        ctx.strokeStyle = "rgba(255, 230, 154, 0.48)";
         ctx.lineWidth = 10;
       } else {
-        ctx.strokeStyle = "#69e0ed";
+        ctx.strokeStyle = "#ffb3c1";
         ctx.lineWidth = 2.4;
       }
       ctx.lineTo(p.x, p.y);
