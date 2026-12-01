@@ -11,8 +11,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      font-size: 7.35pt;
-      line-height: 1.22;
+      font-size: 6.55pt;
+      line-height: 1.13;
       color: #111;
       background: #fff;
       width: 200mm;
@@ -200,6 +200,23 @@
         <p><b>Lift Chart:</b> Sort by score desc → top k%: <code>Gain = found / total_pos</code>; <code>Lift = Gain / k%</code> (e.g. top 20% finds 46% → Lift = <b>2.3×</b>).</p>
         <p><b>ROC &amp; AUC:</b> TPR vs FPR across all thresholds. 0.5=coin flip, 0.7=fair, 0.8=good, 0.9+=excellent. AUC = P(random pos scores &gt; random neg).</p>
       </div>
+
+      <div class="box">
+        <h2>All 8 Classifiers Quick Matrix (Day 10–11)</h2>
+        <table>
+          <thead><tr><th>Model</th><th>Scale?</th><th>Cat?</th><th>Key Strength / Risk</th></tr></thead>
+          <tbody>
+            <tr><td><b>D. Tree</b></td><td>No</td><td>Yes</td><td>IF-THEN rules / overfits deep</td></tr>
+            <tr><td><b>N. Bayes</b></td><td>No</td><td>Yes</td><td>Fast small data / Laplace (+1)</td></tr>
+            <tr><td><b>k-NN</b></td><td><b>YES</b></td><td>Enc</td><td>Simple / slow big N, scale</td></tr>
+            <tr><td><b>Log. Reg.</b></td><td>Rec</td><td>Enc</td><td>Calibrated probs / linear only</td></tr>
+            <tr><td><b>SVM (RBF)</b></td><td><b>YES</b></td><td>Enc</td><td>Max margin / tune C &amp; gamma</td></tr>
+            <tr><td><b>Rand. Forest</b></td><td>No</td><td>Yes</td><td>Bagging cuts variance / less explain</td></tr>
+            <tr><td><b>XGBoost</b></td><td>No</td><td>Enc</td><td>Boosting #1 tabular / tune LR</td></tr>
+            <tr><td><b>MLP / CNN</b></td><td><b>YES</b></td><td>Enc/Img</td><td>Complex/vision / black-box, data</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- COLUMN 2: DAY 10 & 11 HAND COMPUTATIONS -->
@@ -251,15 +268,18 @@
       </div>
 
       <div class="box">
-        <h2>Classifier Comparison (Day 10 Slide 36)</h2>
-        <table>
-          <thead><tr><th>Model</th><th>Explain</th><th>Scale?</th><th>Cat?</th><th>Main Risk</th></tr></thead>
-          <tbody>
-            <tr><td><b>D. Tree</b></td><td>High</td><td>No</td><td>Yes</td><td>Overfitting</td></tr>
-            <tr><td><b>N. Bayes</b></td><td>Med</td><td>No</td><td>Yes</td><td>Correlated cols</td></tr>
-            <tr><td><b>k-NN</b></td><td>Low</td><td><b>YES</b></td><td>Encode</td><td>Scale, slow big N</td></tr>
-          </tbody>
-        </table>
+        <h2>Day 11 · Classif. II (LR, SVM, Ensembles, NN &amp; CNN)</h2>
+        <div class="formula">
+          Sigmoid (LR): P(y=1) = 1 / (1 + e^(−z)) &nbsp;[z=0 → 0.5] | ReLU = max(0,z)
+        </div>
+        <ul>
+          <li><b>Logistic Regression:</b> Linear boundary + Sigmoid prob + Log Loss. Fast, explainable weights; scale for L1/L2.</li>
+          <li><b>SVM:</b> Max-margin hyperplane via support vectors; <b>RBF kernel</b> for non-linear. <b>Scale first!</b> High <code>C</code>/<code>gamma</code> = overfit; low = underfit.</li>
+          <li><b>Random Forest (Bagging):</b> Parallel independent trees (bootstrap + random features) → cuts variance/overfit. No scaling.</li>
+          <li><b>Gradient Boost / XGBoost (Boosting):</b> Sequential shallow trees fit <b>residuals</b>. Top on tabular data! XGBoost adds L1/L2 + fast splits + missing-value handling. Tune <code>learning_rate</code>, <code>max_depth</code>.</li>
+          <li><b>Neural Net (MLP):</b> Hidden <b>ReLU</b>, output <b>Sigmoid</b>(binary)/<b>Softmax</b>(multi-class), trained via <b>Backpropagation</b>. <b>Scale first!</b></li>
+          <li><b>When to use CNN:</b> <b>Images / 2D spatial grids</b> (Conv filters + Max Pooling). Do <b>NOT</b> use CNN on tabular CSVs—use XGBoost/RF/LR!</li>
+        </ul>
       </div>
     </div>
 

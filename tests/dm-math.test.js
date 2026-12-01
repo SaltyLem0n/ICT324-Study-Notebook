@@ -156,8 +156,10 @@ test("Day 13: k-Means (Worksheet Part A & Slide 9/12 Silhouette) + Hierarchical 
 });
 
 test("Curriculum data & SmartSearch integrity", () => {
-  assert.equal(ICT324_DATA.lessons.length, 12);
-  assert.equal(ICT324_DATA.quiz.length, 32);
+  assert.equal(ICT324_DATA.lessons.length, 14);
+  assert.equal(ICT324_DATA.quiz.length, 38);
+  approx(DataMiningEngine.sigmoid(0), 0.5, 0.0001);
+  approx(DataMiningEngine.sigmoid(1.5), 0.8176, 0.001);
   for (const q of ICT324_DATA.quiz) {
     assert.equal(q.options.length, 4, `Quiz ${q.id} must have 4 options`);
     assert.ok(q.correctIndex >= 0 && q.correctIndex < 4, `Quiz ${q.id} valid index`);

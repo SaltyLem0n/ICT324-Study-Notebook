@@ -38,8 +38,8 @@
         <h1 data-i18n-html="heroTitle">Cozy notes for every formula.<br>Practice every algorithm by hand.</h1>
         <p data-i18n="heroDesc">Your midnight study notebook for RFM Customer Segmentation, Classification (Decision Tree, Naïve Bayes, k-NN), Trustworthy Evaluation (Leakage, Nested CV, Imbalance, Paired t-Test), and Clustering (k-Means, Hierarchical, DBSCAN).</p>
         <div class="stats">
-          <span class="stat-pill"><strong id="stat-lessons">0 / 12</strong> lessons read</span>
-          <span class="stat-pill"><strong id="stat-mastered">0 / 32</strong> quiz mastered</span>
+          <span class="stat-pill"><strong id="stat-lessons">0 / 14</strong> lessons read</span>
+          <span class="stat-pill"><strong id="stat-mastered">0 / 38</strong> quiz mastered</span>
           <span class="stat-pill"><strong id="stat-revisit">0</strong> to revisit</span>
           <span class="stat-pill"><strong>5 Days</strong> + Worksheet</span>
         </div>
@@ -48,7 +48,8 @@
         <div class="tape" aria-hidden="true"></div>
         <div class="sticky-title">Exam Scope · Dr. Kritsada</div>
         <p><strong>Day 09:</strong> CRISP-DM (ABT), Segmentation Mixture, RFM Quintiles &amp; <code>(6−R)</code>.</p>
-        <p><strong>Day 10–11:</strong> Confusion Matrix, Lift, ROC/AUC, Entropy/Gain, Naïve Bayes (+Laplace), k-NN Scaling.</p>
+        <p><strong>Day 10:</strong> Confusion Matrix, Lift, ROC/AUC, Decision Tree, Naïve Bayes (+Laplace), k-NN.</p>
+        <p><strong>Day 11:</strong> Manual Demos + Logistic Regression, SVM, Random Forest, XGBoost, Neural Nets &amp; CNN.</p>
         <p><strong>Day 12:</strong> Leakage-safe CV, Nested CV Fits, Class Weights, SMOTE, Cost Threshold, Paired t-Test.</p>
         <p><strong>Day 13:</strong> k-Means, Silhouette, Hierarchical (Single/Complete/Ward), DBSCAN &amp; Business Check.</p>
       </aside>
@@ -229,6 +230,15 @@ rainy: 3, 2</textarea>
             </div>
 
             <div class="metric-card">
+              <div class="m-label">Day 11 · Logistic Regression Sigmoid σ(z)</div>
+              <div class="grid-2" style="gap:.5rem;margin-top:.5rem">
+                <div><label for="sig-z">Linear Score (z)</label><input id="sig-z" type="number" step="0.25" value="1.5"></div>
+                <div><label for="sig-thr">Decision Threshold</label><input id="sig-thr" type="number" step="0.05" min="0" max="1" value="0.5"></div>
+              </div>
+              <div id="sig-output" class="step-box"></div>
+            </div>
+
+            <div class="metric-card">
               <div class="m-label">Day 12 Slide 24 · Paired t-Test (Same 10 Folds)</div>
               <div class="grid-3" style="gap:.5rem;margin-top:.5rem">
                 <div><label for="tt-dbar">Mean Diff (d̄)</label><input id="tt-dbar" type="number" step="0.01" value="1.17"></div>
@@ -325,13 +335,13 @@ rainy: 3, 2</textarea>
     <!-- VIEW 4: ACTIVE RECALL QUIZ -->
     <section id="view-quiz" class="view" hidden>
       <div class="panel">
-        <div class="note-kicker">Active Recall · 32 Exam Questions</div>
+        <div class="note-kicker">Active Recall · 38 Exam Questions</div>
         <h2>Practice Quiz &amp; Revisit List</h2>
         <div class="quiz-filters">
-          <button type="button" class="small active" data-qday="ALL">All Days (32)</button>
+          <button type="button" class="small active" data-qday="ALL">All Days (38)</button>
           <button type="button" class="small" data-qday="Day 09">Day 09 (6)</button>
           <button type="button" class="small" data-qday="Day 10">Day 10 (8)</button>
-          <button type="button" class="small" data-qday="Day 11">Day 11 (5)</button>
+          <button type="button" class="small" data-qday="Day 11">Day 11 (11)</button>
           <button type="button" class="small" data-qday="Day 12">Day 12 (7)</button>
           <button type="button" class="small" data-qday="Day 13">Day 13 (6)</button>
           <button type="button" class="small" data-qday="REVISIT" id="revisit-filter-btn">Revisit List Only (0)</button>

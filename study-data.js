@@ -196,6 +196,66 @@ const ICT324_DATA = {
       }
     },
     {
+      id: "d11-3",
+      day: "Day 11",
+      title: "Classification II: Logistic Regression & SVM",
+      slideRef: "Day 11 · Classification II (from Day 10 Slide 41 & Day 11 Lab 4)",
+      objective: "Understand Logistic Regression (Sigmoid probabilities) and Support Vector Machines (margins, kernels, C, gamma, and scaling).",
+      summary: "Day 11 expands your classifier toolkit beyond Trees, Naïve Bayes, and k-NN to linear/margin models. Logistic Regression predicts calibrated probabilities via the Sigmoid curve; SVM finds the maximum-margin boundary and uses kernels for non-linear shapes.",
+      keyPoints: [
+        "<strong>Logistic Regression:</strong> Despite the name, it is a <em>classification</em> algorithm. Computes a linear score <code>z = b + w₁x₁ + ... + wₙxₙ</code> and squashes it into <code>[0, 1]</code> with the <strong>Sigmoid</strong> function: <code>P(y=1) = 1 / (1 + e^(−z))</code>. Trained by minimizing <strong>Log Loss</strong> (cross-entropy). Fast, interpretable weights, great baseline; scale features when using L1/L2 regularization.",
+        "<strong>Support Vector Machine (SVM):</strong> Finds the separating hyperplane with the <strong>maximum margin</strong> between classes. Only the closest boundary points (<strong>Support Vectors</strong>) determine the fence.",
+        "<strong>Kernel Trick:</strong> Maps non-linearly separable data into higher dimensions where a linear boundary works (e.g., <code>linear</code>, <code>poly</code>, <strong><code>RBF</code></strong> radial basis function).",
+        "<strong>Key SVM Hyperparameters (linked to Day 12 Grid Search!):</strong> <code>C</code> controls the margin/error trade-off (small C = wider/softer margin, risk underfitting; large C = strict fit, risk overfitting). <code>gamma</code> (for RBF) controls how far one training point's influence reaches (high gamma = wiggly/overfitting).",
+        "<strong>Scaling Mandatory for SVM:</strong> SVM uses distances/dot-products → <strong>ALWAYS normalize (Z-score / Min-Max) inside CV</strong> before SVM!"
+      ],
+      resources: [
+        { label: "Google ML Crash Course: Logistic Regression (Sigmoid & Log Loss)", url: "https://developers.google.com/machine-learning/crash-course/logistic-regression" },
+        { label: "scikit-learn User Guide: 1.4 Support Vector Machines (SVC, C, gamma)", url: "https://scikit-learn.org/stable/modules/svm.html" },
+        { label: "StatQuest: Logistic Regression & SVM Visual Guides", url: "https://statquest.org/video-index/" }
+      ],
+      callout: {
+        type: "warn",
+        title: "Day 12 Exam Connection",
+        text: "Remember Day 12 Slide 13: SVM with C=0.1, gamma=0.01 predicted almost nobody positive (F1=0.7%, underfit), while gamma=1 overfit (F1=47.8%). Best was C=10, gamma=0.01 (F1=62.6%)."
+      }
+    },
+    {
+      id: "d11-4",
+      day: "Day 11",
+      title: "Classification II: Random Forest, Boosting (XGBoost), Neural Nets & CNN",
+      slideRef: "Day 11 · Classification II (from Day 10 Slide 41 & Day 11 Lab 4)",
+      objective: "Contrast Bagging (Random Forest) vs. Boosting (Gradient Boosting/XGBoost), explain Neural Networks (MLP), and know when to use a CNN.",
+      summary: "Ensemble methods combine many weak trees into a strong predictor. Neural Networks learn layered non-linear representations, while CNNs are specialized strictly for spatial grid data such as images.",
+      keyPoints: [
+        "<strong>Random Forest (Bagging — Parallel):</strong> Trains many Decision Trees <em>independently</em> on bootstrap samples (random rows with replacement) + random subset of features at each split → combines via majority vote. Fixes single-tree overfitting (reduces variance). <strong>No scaling needed.</strong>",
+        "<strong>Gradient Boosting / XGBoost (Boosting — Sequential):</strong> Builds shallow trees <em>one after another</em>; each new tree predicts the <strong>residuals (errors)</strong> of the previous ensemble. <strong>XGBoost</strong> adds L1/L2 regularization, fast histogram splits, and native missing-value handling—often the #1 model on tabular data! Key knobs: <code>learning_rate</code>, <code>n_estimators</code>, <code>max_depth</code>.",
+        "<strong>Neural Networks (MLP):</strong> Layers of neurons computing weighted sums + non-linear <strong>activation functions</strong> (<strong>ReLU</strong> in hidden layers; <strong>Sigmoid</strong> for binary output or <strong>Softmax</strong> for multi-class). Trained via <strong>Backpropagation</strong> + Gradient Descent. <strong>MUST normalize inputs!</strong> Needs more data; harder to explain (black-box).",
+        "<strong>When to Use a CNN (Convolutional Neural Network):</strong> Use a CNN for <strong>images / 2D spatial grids / audio spectrograms</strong> where neighboring pixels form local patterns (edges → shapes → objects). Uses <strong>Convolutional filters (kernels)</strong> + <strong>Max Pooling</strong> + <strong>Fully Connected</strong> layers. Do <strong>NOT</strong> use a CNN on ordinary tabular CSVs (like diabetes or RFM)—use Gradient Boosting, Random Forest, or Logistic Regression instead!"
+      ],
+      table: {
+        headers: ["Model", "How It Learns", "Scale?", "Best Use Case"],
+        rows: [
+          ["Logistic Regression", "Linear + Sigmoid probability", "Recommended", "Fast, interpretable binary baseline"],
+          ["SVM (RBF)", "Max-margin hyperplane + Kernel", "YES", "Small–medium clean numeric data, non-linear boundaries"],
+          ["Random Forest", "Parallel trees (Bagging)", "No", "Strong out-of-the-box tabular model, resists overfitting"],
+          ["Gradient Boost / XGBoost", "Sequential trees on residuals", "No", "Top accuracy on structured/tabular datasets"],
+          ["Neural Network (MLP)", "Layered weights + ReLU + Backprop", "YES", "Large complex datasets, multi-class patterns"],
+          ["CNN", "Sliding Conv filters + Max Pooling", "YES (0–1)", "Images & spatial grids (NOT tabular CSVs!)"]
+        ]
+      },
+      resources: [
+        { label: "scikit-learn User Guide: 1.11 Ensembles (Random Forest & Gradient Boosting)", url: "https://scikit-learn.org/stable/modules/ensemble.html" },
+        { label: "XGBoost Official Introduction to Boosted Trees", url: "https://xgboost.readthedocs.io/en/stable/tutorials/model.html" },
+        { label: "Google ML Crash Course: Neural Networks & CNNs", url: "https://developers.google.com/machine-learning/crash-course/neural-networks" }
+      ],
+      callout: {
+        type: "good",
+        title: "Bagging vs. Boosting (Classic Exam Question!)",
+        text: "Bagging (Random Forest) = parallel independent trees → reduces variance/overfitting. Boosting (Gradient Boosting / XGBoost) = sequential trees fixing previous residuals → reduces bias & boosts accuracy, but tune learning_rate & max_depth to avoid overfitting."
+      }
+    },
+    {
       id: "d12-1",
       day: "Day 12",
       title: "Data Leakage & Nested Cross-Validation",
@@ -294,6 +354,8 @@ const ICT324_DATA = {
     { day: "Day 10/11", name: "Entropy H(D)", formula: "− Σ p_i · log₂(p_i)", note: "Pure = 0 bits; 50/50 = 1 bit; [9,5] = 0.940; [2,3] = 0.971" },
     { day: "Day 10/11", name: "Information Gain", formula: "Gain(A) = H(D) − Σ (|D_j| / |D|) · H(D_j)", note: "Decision Tree splits on attribute with HIGHEST Gain" },
     { day: "Day 10/11", name: "Naïve Bayes + Laplace", formula: "P(v|c) = (count(v,c) + 1) / (count(c) + V_attr)", note: "V_attr = distinct values of attribute; prevents zero-prob wipeout" },
+    { day: "Day 11", name: "Logistic Regression (Sigmoid)", formula: "P(y=1|x) = 1 / (1 + e^(−z)),  z = b + Σ w_i x_i", note: "Squashes linear score z into [0,1] probability; z=0 → P=0.5" },
+    { day: "Day 11", name: "Neural Net Activations", formula: "ReLU(z) = max(0, z) ; Softmax(z_k) = e^(z_k) / Σ e^(z_j)", note: "ReLU for hidden layers; Sigmoid (binary) or Softmax (multi-class) output" },
     { day: "Day 10", name: "Min-Max Scaling", formula: "x' = (x − min) / (max − min)", note: "Maps feature to [0, 1]; required for k-NN / k-Means / SVM / DBSCAN" },
     { day: "Day 10/13", name: "Euclidean Distance", formula: "d(x, y) = √( Σ (x_i − y_i)² )", note: "Used by k-NN and k-Means; dominated by large scales if unnormalized" },
     { day: "Day 12", name: "Nested CV Total Fits", formula: "Fits = Grid_Combinations × k_inner × k_outer (+ k_outer refits)", note: "3×3=9 combos × 5 inner × 10 outer = 450 fits (+10 refits)" },
@@ -323,6 +385,12 @@ const ICT324_DATA = {
     { name: "Decision Tree", type: "Supervised (Classification)", needsScale: "No", handlesCat: "Yes", strengths: "High explainability (IF-THEN rules), mixed features, fast", weaknesses: "Unstable; deep trees overfit (prune with max depth)" },
     { name: "Naïve Bayes", type: "Supervised (Classification)", needsScale: "No", handlesCat: "Yes", strengths: "Very fast, great for small data (<1000) & text, strong baseline", weaknesses: "Assumes independent features; needs Laplace (+1) for zero counts" },
     { name: "k-NN", type: "Supervised (Classification)", needsScale: "YES (critical)", handlesCat: "Needs encoding", strengths: "Zero training, intuitive similarity-based voting", weaknesses: "Slow prediction on big data; hurt by scale & irrelevant columns" },
+    { name: "Logistic Regression", type: "Supervised (Classification)", needsScale: "Recommended", handlesCat: "One-hot encode", strengths: "Fast, calibrated probabilities (Sigmoid), interpretable weights", weaknesses: "Linear decision boundary only (unless engineered features)" },
+    { name: "SVM (RBF Kernel)", type: "Supervised (Classification)", needsScale: "YES (critical)", handlesCat: "One-hot encode", strengths: "Maximizes margin; RBF kernel captures non-linear boundaries", weaknesses: "Slow on large N; sensitive to C and gamma tuning" },
+    { name: "Random Forest", type: "Supervised (Bagging)", needsScale: "No", handlesCat: "Yes / encoded", strengths: "Parallel trees cut overfitting, robust defaults, feature importance", weaknesses: "Less interpretable than 1 tree; larger model size" },
+    { name: "Gradient Boost / XGBoost", type: "Supervised (Boosting)", needsScale: "No", handlesCat: "Encoded / native", strengths: "Sequential error-fixing trees; top accuracy on tabular data; L1/L2", weaknesses: "Can overfit if learning_rate or max_depth is too high" },
+    { name: "Neural Network (MLP)", type: "Supervised (Deep Learning)", needsScale: "YES (critical)", handlesCat: "One-hot / embed", strengths: "Learns complex non-linear patterns via ReLU & Backpropagation", weaknesses: "Black-box, needs larger datasets, slower to train/tune" },
+    { name: "CNN", type: "Supervised (Vision DL)", needsScale: "YES (0–1 pixels)", handlesCat: "Images / grids", strengths: "Conv filters + Max Pooling preserve 2D spatial structure in images", weaknesses: "Not meant for standard tabular CSVs; needs GPU & lots of images" },
     { name: "k-Means", type: "Unsupervised (Clustering)", needsScale: "YES (critical)", handlesCat: "Numeric only", strengths: "Fast, scales to 100k+ rows, good for round customer segments", weaknesses: "Must pick k; struggles with odd shapes & outliers" },
     { name: "Hierarchical (Ward)", type: "Unsupervised (Clustering)", needsScale: "YES", handlesCat: "Numeric only", strengths: "No k needed upfront; visual dendrogram shows merge heights", weaknesses: "Slow on large data (< ~5k); single linkage suffers chaining" },
     { name: "DBSCAN", type: "Unsupervised (Clustering)", needsScale: "YES", handlesCat: "Numeric only", strengths: "Any cluster shape (banana), marks outliers as noise, no k", weaknesses: "Hard to choose eps; fails when no density gaps (RFM cloud)" }
@@ -754,6 +822,86 @@ const ICT324_DATA = {
       ],
       correctIndex: 1,
       explanation: "Never choose k by Silhouette alone. Evaluate whether the segments pass the 4 business checks: Distinct (1-sentence label), Stable (across seeds), Actionable (different campaign per group), and Sizeable."
+    },
+
+    // DAY 11 CLASSIFICATION II (6 questions)
+    {
+      id: "q33", day: "Day 11", topic: "Logistic Regression", slideRef: "Day 11 · Classification II",
+      question: "What does the Sigmoid function σ(z) = 1 / (1 + e^(−z)) do in Logistic Regression, and what is σ(0)?",
+      hint: "Plug z = 0 into 1 / (1 + e^0).",
+      options: [
+        "It outputs an unbounded dollar amount; σ(0) = 0",
+        "It squashes any linear score z into a probability in (0, 1); σ(0) = 0.5",
+        "It splits a decision tree into 5 quintiles; σ(0) = 1",
+        "It computes Euclidean distance; σ(0) = −1"
+      ],
+      correctIndex: 1,
+      explanation: "Logistic Regression is a classifier: Sigmoid maps any real number z into a probability between 0 and 1. When z = 0, e^0 = 1, so σ(0) = 1 / (1 + 1) = 0.5 (the default decision boundary)."
+    },
+    {
+      id: "q34", day: "Day 11", topic: "SVM Hyperparameters", slideRef: "Day 11 · Classification II & Day 12 Slide 13",
+      question: "In an RBF-kernel Support Vector Machine (SVM), what happens if gamma is set too high, and what preprocessing is required before SVM?",
+      hint: "High gamma shrinks each support vector's radius of influence; SVM relies on distances/dot-products.",
+      options: [
+        "High gamma causes overfitting (wiggly boundary around individual points); features MUST be normalized first",
+        "High gamma makes the boundary a straight line; no scaling is needed",
+        "High gamma deletes all support vectors; only categorical features are allowed",
+        "Gamma only applies to Random Forests"
+      ],
+      correctIndex: 0,
+      explanation: "A very high gamma makes each training point's influence tiny, creating tight islands that overfit (as seen on Day 12 Slide 13 where gamma=1 dropped F1 to 47.8%). Because SVM maximizes geometric margin, normalizing features inside CV is essential."
+    },
+    {
+      id: "q35", day: "Day 11", topic: "Bagging vs Boosting", slideRef: "Day 11 · Classification II",
+      question: "What is the fundamental difference between Random Forest (Bagging) and Gradient Boosting / XGBoost (Boosting)?",
+      hint: "Think parallel independent trees vs. sequential error-correcting trees.",
+      options: [
+        "Random Forest builds trees sequentially on residuals; Gradient Boosting builds independent trees in parallel",
+        "Random Forest builds many independent trees in parallel (bootstrap + random features) to reduce variance; Gradient Boosting builds trees sequentially, each correcting the previous trees' errors/residuals",
+        "Both algorithms require Z-score normalization before splitting",
+        "Random Forest is unsupervised clustering, while XGBoost is supervised"
+      ],
+      correctIndex: 1,
+      explanation: "Random Forest uses Bagging (parallel, independent trees averaged together) to cut variance/overfitting. Gradient Boosting & XGBoost use Boosting (sequential shallow trees fitting residuals) to reduce bias and achieve top accuracy on tabular data."
+    },
+    {
+      id: "q36", day: "Day 11", topic: "XGBoost Advantages", slideRef: "Day 11 · Classification II",
+      question: "Why is XGBoost (Extreme Gradient Boosting) widely preferred over standard Gradient Boosting for tabular classification tasks?",
+      hint: "Think about regularization, speed, and missing values.",
+      options: [
+        "It adds L1/L2 regularization to prevent overfitting, uses fast parallel histogram splits, and natively handles missing values",
+        "It converts CSV tables into 2D RGB images automatically",
+        "It never requires tuning learning_rate or max_depth",
+        "It only trains a single shallow decision stump"
+      ],
+      correctIndex: 0,
+      explanation: "XGBoost improves traditional Gradient Boosting with built-in L1/L2 regularization (reg_alpha, reg_lambda), fast parallelized tree construction, and sparsity-aware split finding for missing values."
+    },
+    {
+      id: "q37", day: "Day 11", topic: "Neural Networks (MLP)", slideRef: "Day 11 · Classification II",
+      question: "In a Multi-Layer Perceptron (Neural Network), what is the role of ReLU in hidden layers and Backpropagation during training?",
+      hint: "Without non-linear activations, stacked layers collapse into a single linear model.",
+      options: [
+        "ReLU introduces non-linearity (max(0, z)) so the network can learn complex patterns; Backpropagation computes gradients to update weights via Gradient Descent",
+        "ReLU sorts customers into 5 quintiles; Backpropagation prunes decision trees",
+        "ReLU normalizes raw features automatically; Backpropagation chooses k in k-Means",
+        "ReLU is only used on the output layer for multi-class probabilities"
+      ],
+      correctIndex: 0,
+      explanation: "Non-linear activations like ReLU allow hidden layers to learn complex non-linear boundaries (while Sigmoid/Softmax sit on the output layer). Backpropagation applies the chain rule to pass error gradients backward and update weights."
+    },
+    {
+      id: "q38", day: "Day 11", topic: "When to Use a CNN", slideRef: "Day 11 · Classification II (Day 10 Slide 41)",
+      question: "When should you choose a Convolutional Neural Network (CNN) instead of Gradient Boosting or Random Forest?",
+      hint: "What kind of structure do convolutional filters (kernels) and max pooling exploit?",
+      options: [
+        "When predicting diabetes from an 8-column tabular CSV of patient numbers",
+        "When classifying images or 2D spatial grids where neighboring pixels form local patterns (edges, textures, shapes)",
+        "When segmenting customers using Recency, Frequency, and Monetary columns",
+        "When you have only 50 rows and need simple IF-THEN rules for a manager"
+      ],
+      correctIndex: 1,
+      explanation: "CNNs use sliding convolutional filters and pooling layers to exploit 2D spatial locality in images/spectrograms. For ordinary tabular CSV datasets (like diabetes or RFM), tree ensembles (XGBoost, Random Forest) or Logistic Regression are faster, stronger, and more appropriate."
     }
   ]
 };

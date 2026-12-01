@@ -250,6 +250,14 @@ class DataQuestApp {
       calloutHtml = `<div class="callout ${lesson.callout.type}"><strong>${lesson.callout.title}:</strong> ${lesson.callout.text}</div>`;
     }
 
+    let resourcesHtml = "";
+    if (Array.isArray(lesson.resources) && lesson.resources.length > 0) {
+      resourcesHtml = `
+        <h3>Curated Internet Study Resources</h3>
+        <ul class="key-list">${lesson.resources.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener">${r.label} ↗</a></li>`).join("")}</ul>
+      `;
+    }
+
     const prevLesson = idx > 0 ? ICT324_DATA.lessons[idx - 1] : null;
     const nextLesson = idx < ICT324_DATA.lessons.length - 1 ? ICT324_DATA.lessons[idx + 1] : null;
 
@@ -265,6 +273,7 @@ class DataQuestApp {
         <h3>Key Exam Concepts</h3>
         <ul class="key-list">${lesson.keyPoints.map(p => `<li>${p}</li>`).join("")}</ul>
         ${tableHtml}
+        ${resourcesHtml}
         ${calloutHtml}
         <div style="display:flex;justify-content:space-between;margin-top:1.2rem;flex-wrap:wrap;gap:.5rem">
           <button type="button" class="small" id="prev-lesson-btn" ${prevLesson ? "" : "disabled"}>← Previous Lesson</button>
@@ -355,9 +364,11 @@ class DataQuestApp {
       document.getElementById(id)?.addEventListener("input", () => this.updateKNNLab());
     });
     ["ncv-grid", "ncv-in", "ncv-out"].forEach(id => document.getElementById(id)?.addEventListener("input", () => this.updateNestedCVLab()));
+    ["sig-z", "sig-thr"].forEach(id => document.getElementById(id)?.addEventListener("input", () => this.updateSigmoidLab()));
     ["tt-dbar", "tt-s", "tt-k"].forEach(id => document.getElementById(id)?.addEventListener("input", () => this.updateTTestLab()));
     this.updateKNNLab();
     this.updateNestedCVLab();
+    this.updateSigmoidLab();
     this.updateTTestLab();
 
     // Lab 6: Clustering
@@ -554,6 +565,17 @@ F1        = 2 · P · R / (P + R) = ${pct(m.f1)}   |   FPR = ${m.FP}/(${m.FP}+${
       `Combinations = ${grids.join(" × ")} = ${r.combos}\n` +
       `Per outer fold = ${r.combos} × ${r.kIn} = ${r.perOuterFold} (+1 refit)\n` +
       `Total fits = ${r.totalInnerFits} inner fits (+${r.refits} refits = ${r.totalWithRefits})`;
+  }
+
+  updateSigmoidLab() {
+    const zEl = document.getElementById("sig-z");
+    const tEl = document.getElementById("sig-thr");
+    const out = document.getElementById("sig-output");
+    if (!zEl || !tEl || !out) return;
+    const z = Number(zEl.value) || 0;
+    const thr = Number(tEl.value) || 0.5;
+    const p = DataMiningEngine.sigmoid(z);
+    out.textContent = `σ(${z}) = 1 / (1 + e^(${(-z).toFixed(2)})) = ${p.toFixed(4)} (${(p * 100).toFixed(1)}%)\nPrediction (thr ${thr}): ${p >= thr ? "POSITIVE (1)" : "NEGATIVE (0)"}`;
   }
 
   updateTTestLab() {

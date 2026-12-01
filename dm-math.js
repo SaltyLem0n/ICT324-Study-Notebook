@@ -223,6 +223,14 @@ class DataMiningEngine {
   }
 
   /**
+   * Day 11: Logistic Regression Sigmoid probability P(y=1|z) = 1 / (1 + e^-z).
+   */
+  static sigmoid(z) {
+    const val = Number(z) || 0;
+    return 1 / (1 + Math.exp(-val));
+  }
+
+  /**
    * Day 10 & 13: Euclidean distance between two numeric vectors.
    */
   static euclideanDistance(a, b) {
