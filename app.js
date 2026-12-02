@@ -133,12 +133,30 @@ class DataQuestApp {
     if (elM) elM.textContent = `${mastered} / ${totalQuiz}`;
     if (elR) elR.textContent = String(revisit);
     if (elRF) elRF.textContent = `Revisit List Only (${revisit})`;
+    const bar = document.getElementById("mastery-bar");
+    if (bar) {
+      const pct = Math.round(((viewed + mastered) / (totalLessons + totalQuiz)) * 100);
+      bar.style.width = `${pct}%`;
+    }
   }
 
   bindNavigation() {
     document.querySelectorAll(".tabs button[data-view]").forEach(btn => {
       btn.addEventListener("click", () => this.switchView(btn.dataset.view, true));
     });
+
+    document.querySelectorAll("[data-dock-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        this.switchView(btn.dataset.dockView, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Auto-collapse sticky exam scope card on narrow phones to prioritize content
+    const scopeCard = document.getElementById("exam-scope-card");
+    if (scopeCard && window.innerWidth <= 680) {
+      scopeCard.removeAttribute("open");
+    }
 
     document.getElementById("dash-btn")?.addEventListener("click", () => {
       this.switchView("lessons", true);
@@ -184,6 +202,9 @@ class DataQuestApp {
     }
     document.querySelectorAll(".tabs button[data-view]").forEach(b => {
       b.classList.toggle("active", b.dataset.view === viewName);
+    });
+    document.querySelectorAll("[data-dock-view]").forEach(b => {
+      b.classList.toggle("active", b.dataset.dockView === viewName);
     });
     document.querySelectorAll("section.view").forEach(sec => {
       sec.hidden = sec.id !== `view-${viewName}`;
@@ -810,7 +831,7 @@ F1        = 2 · P · R / (P + R) = ${pct(m.f1)}   |   FPR = ${m.FP}/(${m.FP}+${
         </div>
         <div class="quiz-q">${idx + 1}. ${q.question}</div>
         <div class="options-wrap">
-          ${q.options.map((opt, oi) => `<button type="button" class="option-btn" data-opt="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}</button>`).join("")}
+          ${q.options.map((opt, oi) => `<button type="button" class="option-btn" data-opt="${oi}"><span class="opt-badge">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`).join("")}
         </div>
         <div class="hint-box" hidden><strong>Hint:</strong> ${q.hint}</div>
         <div class="explain-box" hidden></div>

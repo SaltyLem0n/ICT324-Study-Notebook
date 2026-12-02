@@ -101,16 +101,30 @@ class MockExamSimulator {
       });
     });
 
+    const switchVersion = ver => {
+      this.activeVersion = ver;
+      document.querySelectorAll("[data-version]").forEach(b => b.classList.toggle("active", b.dataset.version === ver));
+      document.querySelectorAll("[data-dock-version]").forEach(b => b.classList.toggle("active", b.dataset.dockVersion === ver));
+      this.activeBucket = "ALL";
+      this.syncBucketButtons();
+      this.renderVersion();
+      this.updateScoreboard();
+    };
+
     document.querySelectorAll("[data-version]").forEach(btn => {
+      btn.addEventListener("click", () => switchVersion(btn.dataset.version));
+    });
+    document.querySelectorAll("[data-dock-version]").forEach(btn => {
       btn.addEventListener("click", () => {
-        this.activeVersion = btn.dataset.version;
-        document.querySelectorAll("[data-version]").forEach(b => b.classList.toggle("active", b === btn));
-        this.activeBucket = "ALL";
-        this.syncBucketButtons();
-        this.renderVersion();
-        this.updateScoreboard();
+        switchVersion(btn.dataset.dockVersion);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
+
+    const rulesCard = document.getElementById("rules-card");
+    if (rulesCard && window.innerWidth <= 680) {
+      rulesCard.removeAttribute("open");
+    }
 
     const setMode = mode => {
       this.examMode = mode;
@@ -178,13 +192,15 @@ class MockExamSimulator {
   }
 
   renderTimer() {
-    const el = document.getElementById("exam-timer");
-    if (!el) return;
     const hrs = Math.floor(this.secondsLeft / 3600);
     const mins = Math.floor((this.secondsLeft % 3600) / 60);
     const secs = this.secondsLeft % 60;
     const pad = n => String(n).padStart(2, "0");
-    el.textContent = `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    const txt = `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    const el = document.getElementById("exam-timer");
+    const hud = document.getElementById("hud-timer");
+    if (el) el.textContent = txt;
+    if (hud) hud.textContent = txt;
   }
 
   renderVersion() {
@@ -362,7 +378,7 @@ class MockExamSimulator {
             } else if (oi === pick) {
               cls += " mcq-selected";
             }
-            return `<button type="button" class="${cls}" data-opt="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}</button>`;
+            return `<button type="button" class="${cls}" data-opt="${oi}"><span class="opt-badge">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
           }).join("")}
         </div>
         ${reveal ? `<div class="explain-box ${isRight ? "ok" : "err"}"><strong>${isRight ? "Correct!" : `Answer: ${String.fromCharCode(65 + q.correctIndex)}.`}</strong> ${q.explanation}</div>` : ""}
@@ -411,6 +427,10 @@ class MockExamSimulator {
     document.getElementById("mcq-progress").textContent = `${answered} / 60 answered (${60 - answered} blank)${showMcqScore ? ` · ${right} right` : ""}`;
     document.getElementById("score-total").textContent = `${total.toFixed(2)} / 30`;
     document.getElementById("score-pct").textContent = `${((total / 30) * 100).toFixed(1)}% · Parts 1–3 + Part 4`;
+    const hudScore = document.getElementById("hud-score");
+    const hudAns = document.getElementById("hud-ans");
+    if (hudScore) hudScore.textContent = `${total.toFixed(1)}/30`;
+    if (hudAns) hudAns.textContent = `${answered}/60 MCQs`;
   }
 
   printExam(includeAnswers) {

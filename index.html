@@ -18,16 +18,16 @@
   <header>
     <div class="wrap">
       <div class="brand-group">
-        <a class="brand" href="#top" id="brand-home">✦ ICT 324 <span>Study Notebook</span></a>
+        <a class="brand" href="#top" id="brand-home">✦ ICT 324<span class="brand-long"> Study Notebook</span></a>
         <span class="brand-sub" data-i18n="brandSub">Data Mining · Days 09–13</span>
       </div>
       <div class="top-links">
         <button id="dash-btn" type="button" class="small" data-i18n="dashBtn">Dashboard</button>
         <button id="back-btn" type="button" class="small" data-i18n="backBtn">← Back</button>
         <button id="lang-toggle" type="button" class="small">TH / EN</button>
-        <a class="button small" href="mock-exams.html" style="border-color:var(--mint);color:var(--mint)">★ 3 Full Mock Exams</a>
-        <a class="button small" href="cheatsheet.html" target="_blank" rel="noopener">Cheat Sheet</a>
-        <a class="button small primary" href="ICT324_A4_CheatSheet.pdf" target="_blank" rel="noopener" data-i18n="cheatBtn">A4 Cheat Sheet PDF ↗</a>
+        <a class="button small mint-btn hide-mobile" href="mock-exams.html">★ 3 Mock Exams</a>
+        <a class="button small hide-mobile" href="cheatsheet.html" target="_blank" rel="noopener">Cheat Sheet</a>
+        <a class="button small primary" href="ICT324_A4_CheatSheet.pdf" target="_blank" rel="noopener" data-i18n="cheatBtn">A4 PDF ↗</a>
       </div>
     </div>
   </header>
@@ -38,22 +38,29 @@
         <div class="note-kicker" data-i18n="heroEyebrow">ICT 324 · Final Exam Notebook (Days 09–13)</div>
         <h1 data-i18n-html="heroTitle">Cozy notes for every formula.<br>Practice every algorithm by hand.</h1>
         <p data-i18n="heroDesc">Your midnight study notebook for RFM Customer Segmentation, Classification (Decision Tree, Naïve Bayes, k-NN), Trustworthy Evaluation (Leakage, Nested CV, Imbalance, Paired t-Test), and Clustering (k-Means, Hierarchical, DBSCAN).</p>
+        <div class="progress-wrap" aria-label="Overall study mastery">
+          <div class="progress-track"><div class="progress-fill" id="mastery-bar"></div></div>
+        </div>
         <div class="stats">
           <span class="stat-pill"><strong id="stat-lessons">0 / 14</strong> lessons read</span>
           <span class="stat-pill"><strong id="stat-mastered">0 / 38</strong> quiz mastered</span>
           <span class="stat-pill"><strong id="stat-revisit">0</strong> to revisit</span>
-          <span class="stat-pill"><strong>5 Days</strong> + Worksheet</span>
+          <a class="stat-pill" href="mock-exams.html" style="text-decoration:none;border-color:rgba(149,232,200,0.45);color:var(--mint)"><strong>★ 3 Full Mock Exams →</strong></a>
         </div>
       </div>
-      <aside class="hero-note sticky-note">
+      <details open id="exam-scope-card" class="hero-note sticky-note">
+        <summary>
+          <span class="sticky-title" style="margin:0">Exam Scope · 3 Dec (No Calc)</span>
+          <span class="sticky-toggle-hint">Tap to toggle ▾</span>
+        </summary>
         <div class="tape" aria-hidden="true"></div>
-        <div class="sticky-title">Exam Scope · Dr. Kritsada</div>
-        <p><strong>Day 09:</strong> CRISP-DM (ABT), Segmentation Mixture, RFM Quintiles &amp; <code>(6−R)</code>.</p>
-        <p><strong>Day 10:</strong> Confusion Matrix, Lift, ROC/AUC, Decision Tree, Naïve Bayes (+Laplace), k-NN.</p>
-        <p><strong>Day 11:</strong> Manual Demos + Logistic Regression, SVM, Random Forest, XGBoost, Neural Nets &amp; CNN.</p>
-        <p><strong>Day 12:</strong> Leakage-safe CV, Nested CV Fits, Class Weights, SMOTE, Cost Threshold, Paired t-Test.</p>
-        <p><strong>Day 13:</strong> k-Means, Silhouette, Hierarchical (Single/Complete/Ward), DBSCAN &amp; Business Check.</p>
-      </aside>
+        <div style="margin-top:.45rem">
+          <p><strong>Part 1 (3m):</strong> RFM + k-Means by hand (use <code>d²</code>!).</p>
+          <p><strong>Part 2 (4m):</strong> Confusion Matrix, ROC/AUC, Lift, Threshold.</p>
+          <p><strong>Part 3 (3m):</strong> Naïve Bayes (+Laplace) + Judge an Accuracy Claim.</p>
+          <p><strong>Part 4 (20m):</strong> 60 MCQs (all Days 09–13, NO penalty).</p>
+        </div>
+      </details>
     </section>
 
     <div class="toolbar">
@@ -361,5 +368,13 @@ rainy: 3, 2</textarea>
       <strong>✦ ICT 324 Study Notebook</strong> · Built from course slides (Days 09–13 &amp; Day 13 Exercise Worksheet, Dr. Kritsada Sriphaew, RSU). Midnight dot-grid edition.
     </div>
   </footer>
+
+  <nav class="mobile-dock" aria-label="Mobile quick navigation">
+    <button type="button" class="active" data-dock-view="lessons"><span class="dock-ico">✎</span><span>Notes</span></button>
+    <button type="button" data-dock-view="labs"><span class="dock-ico">∑</span><span>Labs</span></button>
+    <button type="button" data-dock-view="ref"><span class="dock-ico">▤</span><span>Ref</span></button>
+    <button type="button" data-dock-view="quiz"><span class="dock-ico">✓</span><span>Quiz</span></button>
+    <a href="mock-exams.html"><span class="dock-ico">★</span><span>3 Mocks</span></a>
+  </nav>
 </body>
 </html>
