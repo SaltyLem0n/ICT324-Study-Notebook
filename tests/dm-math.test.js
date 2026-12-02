@@ -3,6 +3,9 @@ const assert = require("node:assert/strict");
 const DataMiningEngine = require("../dm-math.js");
 const SmartSearch = require("../smart-search.js");
 const ICT324_DATA = require("../study-data.js");
+const MOCK_V1 = require("../mock-exam-v1.js");
+const MOCK_V2 = require("../mock-exam-v2.js");
+const MOCK_V3 = require("../mock-exam-v3.js");
 
 const approx = (actual, expected, tol = 0.01) => {
   assert.ok(
@@ -168,4 +171,36 @@ test("Curriculum data & SmartSearch integrity", () => {
   const filtered = SmartSearch.filter("day 12 smote", ICT324_DATA.formulas, f => `${f.day} ${f.name} ${f.formula}`);
   assert.equal(filtered.length, 1);
   assert.equal(filtered[0].name, "SMOTE Synthetic Point");
+});
+
+test("3 Full Mock Exam Versions (30 marks each, 180 unique MCQs)", () => {
+  const exams = [MOCK_V1, MOCK_V2, MOCK_V3];
+  const seenIds = new Set();
+  const seenQuestions = new Set();
+
+  for (const exam of exams) {
+    assert.equal(exam.writtenParts.length, 3, `${exam.id} must have Parts 1-3`);
+    const partMarks = exam.writtenParts.map(p => p.marks);
+    assert.deepEqual(partMarks, [3, 4, 3], `${exam.id} must match 3/4/3 marks`);
+    for (const part of exam.writtenParts) {
+      const subSum = part.prompts.reduce((s, p) => s + p.marks, 0);
+      assert.equal(subSum, part.marks, `${exam.id} ${part.part} sub-marks must equal ${part.marks}`);
+      for (const pr of part.prompts) {
+        assert.ok(pr.question.length > 30 && pr.solution.length > 40);
+      }
+    }
+
+    assert.equal(exam.mcqs.length, 60, `${exam.id} must have exactly 60 MCQs`);
+    for (const q of exam.mcqs) {
+      assert.ok(!seenIds.has(q.id), `Duplicate MCQ ID: ${q.id}`);
+      seenIds.add(q.id);
+      const normQ = q.question.trim().toLowerCase();
+      assert.ok(!seenQuestions.has(normQ), `Duplicate MCQ question in ${q.id}: ${q.question}`);
+      seenQuestions.add(normQ);
+      assert.equal(q.options.length, 4, `${q.id} must have 4 options`);
+      assert.ok(q.correctIndex >= 0 && q.correctIndex < 4, `${q.id} valid correctIndex`);
+      assert.ok(q.explanation.length > 10, `${q.id} non-empty explanation`);
+    }
+  }
+  assert.equal(seenIds.size, 180);
 });

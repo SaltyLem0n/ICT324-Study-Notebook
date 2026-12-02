@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>ICT 324 Data Mining Exam Cheat Sheet (1x A4 Front Only)</title>
+  <title>ICT 324 Final Exam 1/2026 — 1x A4 Handwritten Blueprint (No Calculator)</title>
   <style>
     @page {
       size: A4 portrait;
@@ -22,17 +22,17 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      border-bottom: 1.4pt solid #111;
+      border-bottom: 1.5pt solid #111;
       padding-bottom: 1.5px;
       margin-bottom: 2.5px;
     }
     .header h1 {
-      font-size: 9.2pt;
+      font-size: 9pt;
       font-weight: 800;
       letter-spacing: 0.01em;
     }
     .status-badge {
-      font-size: 6.2pt;
+      font-size: 6.1pt;
       font-weight: 700;
       border: 0.75pt solid #111;
       padding: 1px 3.5px;
@@ -40,17 +40,17 @@
     }
     .strip {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 4px;
-      border: 0.7pt solid #222;
+      border: 0.75pt solid #222;
       background: #f4f4f4;
       padding: 2px 4px;
       margin-bottom: 2.5px;
-      font-size: 6.55pt;
+      font-size: 6.35pt;
     }
     .grid {
       display: grid;
-      grid-template-columns: 1fr 1.02fr 1.06fr;
+      grid-template-columns: 1.01fr 1.01fr 1.04fr;
       gap: 3.5px;
       align-items: start;
     }
@@ -60,63 +60,67 @@
       gap: 2.5px;
     }
     .box {
-      border: 0.7pt solid #333;
+      border: 0.75pt solid #222;
       border-radius: 2px;
       padding: 2.2px 3.8px;
       break-inside: avoid;
     }
     .box h2 {
-      font-size: 7pt;
+      font-size: 6.85pt;
       font-weight: 800;
       text-transform: uppercase;
-      background: #e5e5e5;
-      border-bottom: 0.7pt solid #333;
+      background: #e4e4e4;
+      border-bottom: 0.75pt solid #222;
       margin: -2.2px -3.8px 2px -3.8px;
       padding: 1px 3.8px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
+    }
+    .box.priority h2 {
+      background: #222;
+      color: #fff;
     }
     .box h3 {
-      font-size: 6.75pt;
+      font-size: 6.55pt;
       font-weight: 750;
       margin-top: 2px;
-      border-bottom: 0.4pt dotted #888;
+      border-bottom: 0.4pt dotted #777;
     }
     p, li { margin-bottom: 1px; }
-    ul { padding-left: 8.5px; }
+    ul, ol { padding-left: 9px; }
     code {
       font-family: Consolas, "Courier New", monospace;
-      font-size: 6.95pt;
-      background: #f1f1f1;
+      font-size: 6.35pt;
+      background: #f0f0f0;
       padding: 0 1px;
       border-radius: 1px;
     }
     .formula {
       font-family: Consolas, "Courier New", monospace;
-      font-size: 6.95pt;
+      font-size: 6.35pt;
       background: #f6f6f6;
-      border-left: 1.6pt solid #222;
-      padding: 1.5px 3px;
-      margin: 1.8px 0;
+      border-left: 1.7pt solid #111;
+      padding: 1.2px 3px;
+      margin: 1.5px 0;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 1.8px 0;
-      font-size: 6.7pt;
+      margin: 1.5px 0;
+      font-size: 6.1pt;
     }
     th, td {
-      border: 0.45pt solid #666;
+      border: 0.45pt solid #555;
       padding: 1px 2.2px;
       text-align: left;
       vertical-align: top;
     }
-    th { background: #ececec; font-weight: 700; }
+    th { background: #eaeaea; font-weight: 700; }
     .trap {
-      background: #f2f2f2;
-      border: 0.5pt dashed #333;
-      padding: 1.2px 3px;
+      background: #f3f3f3;
+      border: 0.6pt dashed #222;
+      padding: 1.4px 3px;
       margin-top: 1.5px;
-      font-size: 6.35pt;
+      font-size: 6.25pt;
     }
     .print-bar {
       margin: 6px auto;
@@ -136,195 +140,157 @@
 </head>
 <body>
   <div class="print-bar">
-    <button onclick="window.print()">Print / Save as A4 PDF (1 Page Front-Only)</button>
-    <a href="index.html" style="margin-left:10px">← Back to DataQuest Study Hub</a>
+    <button onclick="window.print()">Print / Save Reference PDF (Copy BY HAND onto 1× A4 for Exam!)</button>
+    <a href="index.html" style="margin-left:10px">← Study Notebook</a>
+    <a href="mock-exams.html" style="margin-left:10px">3 Full Mock Exams →</a>
   </div>
 
   <div class="header">
-    <h1>ICT 324 · DATA MINING FINAL EXAM CHEAT SHEET (DAYS 09–13)</h1>
-    <span class="status-badge">1× A4 FRONT ONLY · RSU</span>
+    <h1>ICT 324 FINAL EXAM (1/2026) · 1× A4 HANDWRITTEN COPY BLUEPRINT</h1>
+    <span class="status-badge">NO CALCULATOR · 2h30m · 30 MARKS</span>
   </div>
 
   <div class="strip">
-    <div><strong>4 Tasks:</strong> <b>Classification</b>=supervised category (fraud/no) · <b>Regression</b>=supervised number (bill) · <b>Clustering</b>=unsupervised groups · <b>ARM</b>=unsupervised baskets/co-occurrence.</div>
-    <div><strong>Golden Rules:</strong> Beat majority baseline · Never score on train · Scale before k-NN/k-Means/SVM/DBSCAN · All prep <b>INSIDE</b> CV folds!</div>
+    <div><strong>Exam Map (30m):</strong> <b>P1(3m)</b> RFM + k-Means by hand · <b>P2(4m)</b> Confusion Matrix, ROC/AUC, Lift, Threshold · <b>P3(3m)</b> Naïve Bayes + Judge Accuracy Claim · <b>P4(20m)</b> 60 MCQs (NO penalty → answer ALL!).</div>
+    <div><strong>No-Calc Hacks:</strong> k-Means: compare <code>d²</code> (skip √!) · F1: <code>2TP/(2TP+FP+FN)</code> · NB: reduce fractions first · Show every step clearly in Parts 1–3!</div>
   </div>
 
   <div class="grid">
-    <!-- COLUMN 1: DAY 09 + DAY 10 EVALUATION -->
+    <!-- COLUMN 1: PART 1 (3m) + PART 2 (4m) -->
     <div class="col">
-      <div class="box">
-        <h2>Day 09 · CRISP-DM &amp; Segmentation</h2>
-        <p><strong>CRISP-DM:</strong> Business → Data Understanding → Data Prep (<b>ABT</b>: 1 row = Unit of Analysis, cols = Features) → Modeling → Evaluation → Deployment.</p>
-        <h3>Segmentation Mixture Model</h3>
+      <div class="box priority">
+        <h2>PART 1 (3 MARKS) · RFM + k-MEANS BY HAND</h2>
+        <h3>A. RFM Scoring &amp; Rules (Day 09)</h3>
+        <div class="formula">
+          RFM_score = (6 − R_bin)×100 + F_bin×10 + M_bin
+        </div>
         <ul>
-          <li><b>Geo</b> (location) &amp; <b>Demo</b> (age/gender): easy-to-use / <i>actionable</i>, but meaningless alone.</li>
-          <li><b>Psycho</b> (values) &amp; <b>Behavioral</b> (top spender): deep / <i>meaningful</i>, hard to apply alone.</li>
-          <li><b>Mix:</b> Psycho×Behavioral first (meaningful) → overlay Geo×Demo (actionable).</li>
+          <li><b>Quintile:</b> sort → 5 equal 20% bins (1=lowest, 5=highest). Ties → unequal bins.</li>
+          <li><b>Why (6−R)?</b> Fewer days since last purchase = BETTER → flips bin 1→5, 5→1 so <b>5 = best</b> across R, F, M.</li>
+          <li><b>Turbo Prep Pivot:</b> Group by <code>customer_id</code> → <code>min(Recency)</code>, <code>count(customer_id)</code>, <code>sum(total_price)</code>.</li>
+          <li><b>Segments (check TOP→BOTTOM):</b> <b>Champion</b> <code>R≥4,F≥4,M≥4</code> (555, VIP) → <b>Loyal</b> <code>F≥4</code> (x5x, upsell) → <b>Big Spender</b> <code>M≥4</code> (xx5, premium) → <b>At Risk</b> <code>R≤2,F≥3</code> (win-back) → <b>Lost</b> <code>R≤2,F≤2</code> (111, cheap/ignore) → <b>Other</b> (nurture).</li>
+          <li><b>RFM vs k-Means:</b> Both unsupervised. RFM = human rules (Excel, explainable, 3 cols separately). k-Means = data-driven, uses cols jointly, <b>MUST normalize first!</b></li>
         </ul>
+        <h3>B. k-Means by Hand — Show All 4 Steps (Day 13)</h3>
+        <div class="formula">
+          d(x,c) = √((x₁−c₁)² + (x₂−c₂)²) &nbsp;|&nbsp; NO-CALC: compare d² first!
+        </div>
+        <ol>
+          <li><b>Assign:</b> compute <code>d²</code> (or <code>d</code>) from each point to every centroid → assign to smallest.</li>
+          <li><b>Move:</b> new centroid = <code>(mean of x, mean of y)</code> of assigned cluster members.</li>
+          <li><b>Re-assign:</b> recompute distances to new centroids; check if any point switches cluster.</li>
+          <li><b>Converged?</b> Stop when <b>no point changes cluster</b> (state "converged"!).</li>
+        </ol>
+        <p><b>Worksheet Ex:</b> A(3,2), B(3,3), C(5,4), D(7,8), E(9,9), start A&amp;C → Iter1: {A,B}&amp;{C,D,E} → C1(3,2.5), C2(7,7) → C moves to C1 (d²=6.25 vs 13 → 2.50&lt;3.61) → Final <b>{A,B,C}(3.67,3)</b> &amp; <b>{D,E}(8,8.5)</b>.</p>
+        <div class="trap"><b>Quick √ Table (No Calc):</b> √2=1.41 · √3=1.73 · √5=2.24 · √8=2.83 · √10=3.16 · √13=3.61 · √17=4.12 · √18=4.24 · √20=4.47 · √26=5.10 · √29=5.39 · √32=5.66 · √34=5.83 · √40=6.32 · √45=6.71 · √50=7.07</div>
       </div>
 
-      <div class="box">
-        <h2>Day 09 · RFM Analysis &amp; Turbo Prep</h2>
-        <p><b>Quintiles:</b> Sort data, split into 5 equal 20% bins (ties may make bins unequal). Fewer Recency days = BETTER → reverse via <code>(6 − R)</code> so 5 = best.</p>
-        <div class="formula">RFM_score = (6 - [Recency]) * 100 + [Frequency] * 10 + [Monetary]</div>
-        <p><b>Turbo Prep 4 Steps:</b> (1) Load → (2) Generate <code>total_price = [amount]*[single_price]</code>, <code>Recency = date_diff([date], date_parse("12/1/2008"))/1000/3600/24</code>, <b>Pivot</b> by <code>customer_id</code> (<code>min(Recency)</code>, <code>count(customer_id)</code>, <code>sum(total_price)</code>), Rename → (3) <b>Discretize</b> 5 equal bins, Replace <code>range</code>→blank, Change Type→number, Generate <code>RFM_score</code> → (4) Deploy.</p>
+      <div class="box priority">
+        <h2>PART 2 (4 MARKS) · CLASSIFIER EVALUATION</h2>
         <table>
-          <thead><tr><th>Segment</th><th>Rule (Top→Bottom)</th><th>Action</th></tr></thead>
-          <tbody>
-            <tr><td><b>Champion</b></td><td>R≥4, F≥4, M≥4 (555)</td><td>Reward, early access, VIP</td></tr>
-            <tr><td><b>Loyal</b></td><td>F≥4 (x5x)</td><td>Loyalty program, upsell</td></tr>
-            <tr><td><b>Big Spender</b></td><td>M≥4 (xx5, Whale)</td><td>Premium recs, upsell</td></tr>
-            <tr><td><b>At Risk</b></td><td>R≤2, F≥3</td><td>Win-back offer</td></tr>
-            <tr><td><b>Lost</b></td><td>R≤2, F≤2 (111)</td><td>Cheap reactivate / ignore</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="box">
-        <h2>Day 10 · Evaluation, Confusion Matrix &amp; ROC</h2>
-        <p><b>Diabetes Data:</b> 768 rows (268 pos 35%, 500 neg 65%). 0s in Glucose/BP/Skin/Insulin(374)/BMI = hidden missing! <b>Lazy Baseline:</b> always "neg" → <code>500/768 = 65.1%</code> Acc, <code>0%</code> Recall.</p>
-        <p><b>Validation:</b> 10-fold <b>Stratified CV</b> (seed 1992) → <code>mean ± std</code>. Deep trees overfit (100% train, drops on unseen).</p>
-        <table>
-          <thead><tr><th></th><th>Actual +</th><th>Actual −</th><th>Cost Rule</th></tr></thead>
+          <thead><tr><th></th><th>Actual +</th><th>Actual −</th><th>Error Cost Rule</th></tr></thead>
           <tbody>
             <tr><td><b>Pred +</b></td><td><b>TP</b> (caught)</td><td><b>FP</b> (false alarm)</td><td>Spam: FP hurts → <b>Precision</b></td></tr>
-            <tr><td><b>Pred −</b></td><td><b>FN</b> (MISSED)</td><td><b>TN</b> (cleared)</td><td>Disease: FN hurts → <b>Recall</b></td></tr>
+            <tr><td><b>Pred −</b></td><td><b>FN</b> (MISSED)</td><td><b>TN</b> (cleared)</td><td>Disease/Fraud: FN → <b>Recall</b></td></tr>
           </tbody>
         </table>
         <div class="formula">
           Acc = (TP+TN)/N &nbsp;|&nbsp; P = TP/(TP+FP) &nbsp;|&nbsp; R = TPR = TP/(TP+FN)<br>
-          F1 = 2·P·R/(P+R) | FPR = FP/(FP+TN) | Neg: P-=TN/(TN+FN), R-=TN/(TN+FP)
+          FPR = FP/(FP+TN) | <b>No-Calc F1 = 2·TP / (2·TP + FP + FN)</b><br>
+          Neg Class: P− = TN/(TN+FN) , R− = TN/(TN+FP)
         </div>
-        <p><b>Ex (Slide 18):</b> TP=24, FN=16, FP=12, TN=148 (N=200) → Acc=86%, P=24/36=66.7%, R=24/40=60%, F1=63.2%.</p>
-        <p><b>Lift Chart:</b> Sort by score desc → top k%: <code>Gain = found / total_pos</code>; <code>Lift = Gain / k%</code> (e.g. top 20% finds 46% → Lift = <b>2.3×</b>).</p>
-        <p><b>ROC &amp; AUC:</b> TPR vs FPR across all thresholds. 0.5=coin flip, 0.7=fair, 0.8=good, 0.9+=excellent. AUC = P(random pos scores &gt; random neg).</p>
+        <p><b>Ex (Slide 18):</b> TP=24, FN=16, FP=12, TN=148 (N=200) → Acc=172/200=86%, P=24/36=66.7%, R=24/40=60%, F1=48/76=63.2%.</p>
+        <h3>Lift Chart &amp; Gains</h3>
+        <div class="formula">
+          Gain = (positives found in top k%) / (total positives) | Lift = Gain / k%
+        </div>
+        <p>Sort by score high→low. Ex: top 20% catches 46% of diabetics (random=20%) → <b>Lift = 46/20 = 2.3×</b>. Above diagonal = useful ranking.</p>
+        <h3>ROC Curve, AUC &amp; Threshold</h3>
+        <ul>
+          <li><b>ROC:</b> y = TPR (Recall), x = FPR across ALL thresholds. Top-left (0,1) = perfect; diagonal = coin flip (<b>AUC 0.5</b>).</li>
+          <li><b>AUC Meaning:</b> P(random positive scores &gt; random negative). 0.7 fair · 0.8 good · 0.9+ excellent.</li>
+          <li><b>Moving Threshold:</b> Lower threshold (e.g. 0.5→0.3) → more flagged → <b>Recall ↑, Precision ↓, FPR ↑</b>; <b>AUC unchanged</b> (same model!).</li>
+        </ul>
+        <div class="formula">
+          Cost Break-Even Threshold: thr = cost(FP) / (cost(FP) + cost(FN))
+        </div>
+        <p>Ex: FN costs 5, FP costs 1 → <code>p×5 ≥ (1−p)×1 → p ≥ 1/6 ≈ 0.167</code>. Equal cost → 0.5.</p>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: PART 3 (3m) + PART 4 MODELS (60 MCQs) -->
+    <div class="col">
+      <div class="box priority">
+        <h2>PART 3 (3 MARKS) · NAÏVE BAYES + JUDGE ACCURACY</h2>
+        <h3>A. Naïve Bayes by Hand (+ Laplace Smoothing)</h3>
+        <div class="formula">
+          L(c) = P(c) × Π P(x_i | c) &nbsp;→&nbsp; P(c|x) = L(c) / (L(Yes) + L(No))<br>
+          Laplace (+1): P(v | c) = (count(v,c) + 1) / (count(c) + V_attr)
+        </div>
+        <ul>
+          <li><b>Step 0:</b> Drop ID cols (<code>RID</code>)! Check if any count is 0 → use <b>Laplace (+1)</b>.</li>
+          <li><b>Step 1 (Denominators):</b> Add <code>+1</code> to EVERY cell count; add <code>V_attr</code> (# distinct values of that attr) to class total. <b>Priors P(Yes)=9/14, P(No)=5/14 stay UNCHANGED!</b></li>
+          <li><b>Weather/Comp (Y=9, N=5):</b> 3-val attr → Y:<code>12</code>, N:<code>8</code>; 2-val attr → Y:<code>11</code>, N:<code>7</code>.</li>
+          <li><b>No-Calc Tip:</b> Simplify fractions before multiplying! Ex: <code>4/12 = 1/3</code>. Compare <code>L(Yes)</code> vs <code>L(No)</code> cleanly, then normalize <code>L_Y / (L_Y + L_N)</code>.</li>
+          <li><b>Why Laplace?</b> Unseen combo (count=0) wipes entire product to 0.</li>
+        </ul>
+        <h3>B. Judging an Accuracy Claim — 5-Point Checklist (3 Marks!)</h3>
+        <ol>
+          <li><b>Beat Majority Baseline?</b> If 90% negative, lazy model gets 90% Acc &amp; <b>0% Recall</b>. "90% Acc" alone means NOTHING without baseline!</li>
+          <li><b>Imbalance &amp; Right Metric:</b> Accuracy hides FN/FP. Ask for Confusion Matrix, <b>Recall</b> (screening/fraud), <b>Precision</b> (spam), F1, AUC.</li>
+          <li><b>Overfitting / Unseen Data?</b> Was it scored on training data or <b>10-fold stratified CV</b> (mean ± std)? Deep trees get 100% train, fail test!</li>
+          <li><b>Data Leakage?</b> Was scaling, imputing, SMOTE, or feature selection done BEFORE splitting? (Leaked noise gave 76.7% vs 46.7% honest!)</li>
+          <li><b>Real Difference or Noise?</b> Was tuning done on test set (needs Nested CV)? Is a 1% gap smaller than fold std (paired <code>|t| &lt; 2.262</code> → comparable)?</li>
+        </ol>
       </div>
 
       <div class="box">
-        <h2>All 8 Classifiers Quick Matrix (Day 10–11)</h2>
+        <h2>PART 4 · MODELS &amp; DECISION TREE (60 MCQs)</h2>
+        <h3>Decision Tree (Entropy &amp; Information Gain)</h3>
+        <div class="formula">
+          H(D) = −Σ p_i log₂(p_i) | Gain(A) = H(D) − Σ (|D_j|/|D|) H(D_j)
+        </div>
+        <p>Pure=<code>0</code> · 50/50=<code>1</code> · [2,3]=<code>0.971</code> · [9,5]=<code>0.940</code> · [2,1]=<code>0.918</code> · [3,1]=<code>0.811</code>. Pick <b>highest Gain</b>. Tree→IF-THEN rules always possible (reverse not always). Deep trees overfit → prune (<code>maximal_depth</code>, <code>minimal_leaf_size</code>).</p>
+        <h3>All 8 Classifiers + CNN Quick Comparison</h3>
         <table>
-          <thead><tr><th>Model</th><th>Scale?</th><th>Cat?</th><th>Key Strength / Risk</th></tr></thead>
+          <thead><tr><th>Model</th><th>Scale?</th><th>Cat?</th><th>Core Idea / Key Exam Fact</th></tr></thead>
           <tbody>
-            <tr><td><b>D. Tree</b></td><td>No</td><td>Yes</td><td>IF-THEN rules / overfits deep</td></tr>
-            <tr><td><b>N. Bayes</b></td><td>No</td><td>Yes</td><td>Fast small data / Laplace (+1)</td></tr>
-            <tr><td><b>k-NN</b></td><td><b>YES</b></td><td>Enc</td><td>Simple / slow big N, scale</td></tr>
-            <tr><td><b>Log. Reg.</b></td><td>Rec</td><td>Enc</td><td>Calibrated probs / linear only</td></tr>
-            <tr><td><b>SVM (RBF)</b></td><td><b>YES</b></td><td>Enc</td><td>Max margin / tune C &amp; gamma</td></tr>
-            <tr><td><b>Rand. Forest</b></td><td>No</td><td>Yes</td><td>Bagging cuts variance / less explain</td></tr>
-            <tr><td><b>XGBoost</b></td><td>No</td><td>Enc</td><td>Boosting #1 tabular / tune LR</td></tr>
-            <tr><td><b>MLP / CNN</b></td><td><b>YES</b></td><td>Enc/Img</td><td>Complex/vision / black-box, data</td></tr>
+            <tr><td><b>D. Tree</b></td><td>No</td><td>Yes</td><td>Highest Gain; IF-THEN rules; unstable, overfits</td></tr>
+            <tr><td><b>N. Bayes</b></td><td>No</td><td>Yes</td><td>Fast small data/text; indep. assumption; Laplace</td></tr>
+            <tr><td><b>k-NN</b></td><td><b>YES</b></td><td>Enc</td><td>Lazy (no train); odd k (k=1 noise); slow big N</td></tr>
+            <tr><td><b>Log. Reg.</b></td><td>Rec</td><td>Enc</td><td><code>σ(z)=1/(1+e⁻ᶻ)</code> [z=0→0.5]; Log Loss; linear</td></tr>
+            <tr><td><b>SVM</b></td><td><b>YES</b></td><td>Enc</td><td>Max margin; RBF kernel; tune <code>C</code> &amp; <code>gamma</code> (high=overfit)</td></tr>
+            <tr><td><b>Rand. Forest</b></td><td>No</td><td>Yes</td><td><b>Bagging</b> (parallel trees + rand cols) → cuts variance</td></tr>
+            <tr><td><b>XGBoost</b></td><td>No</td><td>Enc</td><td><b>Boosting</b> (sequential on <b>residuals</b>); L1/L2; #1 tabular</td></tr>
+            <tr><td><b>Neural Net</b></td><td><b>YES</b></td><td>Enc</td><td>Hidden <b>ReLU</b>, out Sigmoid/Softmax; <b>Backprop</b>; black-box</td></tr>
+            <tr><td><b>CNN</b></td><td><b>YES</b></td><td>Img</td><td>Conv filters + Max Pooling → <b>IMAGES/2D ONLY</b> (not CSV!)</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- COLUMN 2: DAY 10 & 11 HAND COMPUTATIONS -->
+    <!-- COLUMN 3: PART 4 CLUSTERING + TRUSTWORTHY EVALUATION (60 MCQs) -->
     <div class="col">
       <div class="box">
-        <h2>Day 10/11 · Decision Tree (Entropy &amp; Gain)</h2>
-        <div class="formula">
-          H(D) = −Σ p_i · log₂(p_i) &nbsp;&nbsp;(pure=0 bits, 50/50=1 bit)<br>
-          Info_A(D) = Σ (|D_j|/|D|) · H(D_j) &nbsp;|&nbsp; Gain(A) = H(D) − Info_A(D)
-        </div>
-        <p><b>Fast Entropy Lookup (bits):</b> <code>[k,0]=0</code> · <code>[a,a]=1.000</code> · <code>[2,3]=0.971</code> · <code>[9,5]=0.940</code> · <code>[2,1]=[4,2]=0.918</code> · <code>[3,1]=[6,2]=0.811</code> · <code>[3,4]=0.985</code> · <code>[6,1]=0.592</code>.</p>
-        <h3>Worked Template (Weather / Buys Computer, 9Y / 5N)</h3>
+        <h2>PART 4 · CLUSTERING &amp; SEGMENTATION (60 MCQs)</h2>
+        <h3>CRISP-DM &amp; Segmentation Mixture (Day 09)</h3>
         <ul>
-          <li>Drop ID (<code>RID</code>)! Parent <code>H(9,5) = 0.940</code>.</li>
-          <li><b>Age / Outlook:</b> <code>[2,3]→0.971</code>, <code>[4,0]→0</code>, <code>[3,2]→0.971</code>.<br>
-              <code>Info = (5/14)(0.971) + 0 + (5/14)(0.971) = 0.694</code> → <b>Gain = 0.246</b> (ROOT!).</li>
-          <li>Compare: Humidity/Student=<code>0.152</code>, Windy/Credit=<code>0.048</code>, Temp/Income=<code>0.029</code>.</li>
-          <li><code>age=31..40 [4,0]</code> → pure leaf <b>Yes</b>.</li>
-          <li><code>age≤30 [2,3] (H=0.971)</code> → split on <code>student</code>: no<code>[0,3]</code>, yes<code>[2,0]</code> → Gain=<code>0.971</code> (pure!).</li>
-          <li><code>age&gt;40 [3,2] (H=0.971)</code> → split on <code>credit</code>: fair<code>[3,0]</code>, exc<code>[0,2]</code> → Gain=<code>0.971</code> (pure!).</li>
-          <li><b>Tree → Rules:</b> 1 root-to-leaf path = 1 IF-THEN rule (always possible; reverse not always!).</li>
+          <li><b>CRISP-DM:</b> Business → Data Und. → Data Prep (<b>ABT</b>: row=Unit of Analysis, col=Feature) → Modeling → Eval → Deployment.</li>
+          <li><b>Mixture:</b> <b>Psycho</b> (values/prefs) × <b>Behavioral</b> (actions/top spender) = <i>meaningful</i> FIRST → <b>Geo/Demo</b> = <i>actionable</i> SECOND.</li>
         </ul>
-      </div>
-
-      <div class="box">
-        <h2>Day 10/11 · Naïve Bayes (+ Laplace Smoothing)</h2>
+        <h3>Silhouette Score &amp; Scaling Trap (Day 13)</h3>
         <div class="formula">
-          P(c|x) ∝ P(c) · Π P(x_i | c) &nbsp;→&nbsp; Normalize: P(Y) = L_Y / (L_Y + L_N)<br>
-          Laplace (+1): P(v | c) = (count(v, c) + 1) / (count(c) + V_attr)
-        </div>
-        <p><b>Why Laplace?</b> Unseen combo (e.g. Overcast|No=0) wipes out entire product to 0. Add +1 to EVERY attribute-value count, add <code>V_attr</code> (# distinct values of that attr) to class denom. <b>Priors stay 9/14 &amp; 5/14!</b></p>
-        <p><b>Weather/Computer Denoms (Y=9, N=5):</b> 3-val attr → Y:<code>9+3=12</code>, N:<code>5+3=8</code>. 2-val attr → Y:<code>9+2=11</code>, N:<code>5+2=7</code>.</p>
-        <p><b>Day 11 Case #1 (sunny, cool, normal, false):</b><br>
-           <code>L_Y = (4/12)(4/12)(7/11)(7/11)(9/14) = 0.0289</code><br>
-           <code>L_N = (3/8)(2/8)(2/7)(3/7)(5/14) = 0.0041</code><br>
-           <code>P(Y) = 0.0289/(0.0289+0.0041) = 0.88</code> → Predict <b>Yes</b>.</p>
-        <p><b>Buys Computer (&le;30, med, yes, fair):</b> <code>L_Y=0.0271, L_N=0.0082</code> → <b>Yes (0.77)</b>.</p>
-      </div>
-
-      <div class="box">
-        <h2>Day 10 · k-NN &amp; Normalization</h2>
-        <div class="formula">
-          d(x,y) = √(Σ (x_i − y_i)²) &nbsp;|&nbsp; Min-Max: x' = (x − min)/(max − min)
+          s(i) = (b − a) / max(a, b) &nbsp;∈ [−1, +1] &nbsp;&nbsp;(a=own cluster, b=nearest other)
         </div>
         <ul>
-          <li>Lazy learner (no training); odd <code>k</code> (5, 9, 15); <code>k=1</code> memorizes noise.</li>
-          <li><b>Why Scale?</b> Query(30, 40k) vs A(31, 52k) &amp; B(60, 41k): Raw dist picks B (1000.5 vs 12000) because Income swamps Age! Min-Max (20–70, 20k–100k) → A(0.151) beats B(0.600).</li>
+          <li><code>+1</code> well-clustered · <code>0</code> on border · <code>&lt;0</code> <b>misplaced</b> (closer to another cluster).</li>
+          <li><b>Scaling Trap:</b> Raw RFM Silhouette (0.396) &gt; Z-scored (0.303) ONLY because Monetary (std 752) swamps Frequency (std 2.2). <b>NEVER compare Silhouette across different scalings!</b></li>
         </ul>
-      </div>
-
-      <div class="box">
-        <h2>Day 11 · Classif. II (LR, SVM, Ensembles, NN &amp; CNN)</h2>
-        <div class="formula">
-          Sigmoid (LR): P(y=1) = 1 / (1 + e^(−z)) &nbsp;[z=0 → 0.5] | ReLU = max(0,z)
-        </div>
+        <h3>Hierarchical Clustering &amp; DBSCAN</h3>
         <ul>
-          <li><b>Logistic Regression:</b> Linear boundary + Sigmoid prob + Log Loss. Fast, explainable weights; scale for L1/L2.</li>
-          <li><b>SVM:</b> Max-margin hyperplane via support vectors; <b>RBF kernel</b> for non-linear. <b>Scale first!</b> High <code>C</code>/<code>gamma</code> = overfit; low = underfit.</li>
-          <li><b>Random Forest (Bagging):</b> Parallel independent trees (bootstrap + random features) → cuts variance/overfit. No scaling.</li>
-          <li><b>Gradient Boost / XGBoost (Boosting):</b> Sequential shallow trees fit <b>residuals</b>. Top on tabular data! XGBoost adds L1/L2 + fast splits + missing-value handling. Tune <code>learning_rate</code>, <code>max_depth</code>.</li>
-          <li><b>Neural Net (MLP):</b> Hidden <b>ReLU</b>, output <b>Sigmoid</b>(binary)/<b>Softmax</b>(multi-class), trained via <b>Backpropagation</b>. <b>Scale first!</b></li>
-          <li><b>When to use CNN:</b> <b>Images / 2D spatial grids</b> (Conv filters + Max Pooling). Do <b>NOT</b> use CNN on tabular CSVs—use XGBoost/RF/LR!</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- COLUMN 3: DAY 12 + DAY 13 -->
-    <div class="col">
-      <div class="box">
-        <h2>Day 12 · Leakage, Nested CV &amp; Imbalance</h2>
-        <p><b>3 Ways Scores Lie:</b> (1) <b>Leakage</b> (scale/impute/SMOTE/select features on ALL rows before CV—invented 76.7% on pure noise vs 46.7% honest!), (2) Tuning on test set, (3) Accuracy on imbalanced data / 1% noise gap.</p>
-        <p><b>AI Studio Leak-Safe:</b> Put <code>Normalize</code> <b>INSIDE</b> CV Training side → wire <code>pre</code> + Learner <code>mod</code> into <code>Group Models</code> → <code>Apply Model</code> on Testing side.</p>
-        <div class="formula">
-          Nested CV Fits = Grid_Combos × k_inner × k_outer (+ k_outer refits)<br>
-          Ex: 3×3=9 combos × 5 inner × 10 outer = 450 fits (+10 refits)
-        </div>
-        <h3>4 Imbalance Tools + Feature Selection + t-Test</h3>
-        <div class="formula">
-          Class Weight: w(c) = n / (2 × count(c)) &nbsp;[pos: 768/536=1.433, neg: 0.768]<br>
-          SMOTE (in train fold!): new = a + λ·(b − a) &nbsp;[λ∈[0,1]]<br>
-          Cost Threshold: thr = cost(FP) / (cost(FP) + cost(FN)) &nbsp;[1/(1+5)=0.167]<br>
-          Paired t-Test (10 folds): t = d̄ / (s / √k), df=9, crit=2.262
-        </div>
-        <ul>
-          <li><b>Class weights / lower threshold:</b> Recall ↑, Precision ↓, <b>AUC unchanged</b>.</li>
-          <li><b>Feature Selection (inside CV!):</b> <b>Filter</b> (ANOVA F, chi², gain) · <b>Wrapper</b> (fwd/bwd) · <b>Embedded</b> (L1, tree). Importance ≠ cause.</li>
-          <li><b>Paired t-Test:</b> <code>|t| &lt; 2.262</code> (e.g. 1.20) → <b>"comparable"</b>, NOT better!</li>
-        </ul>
-      </div>
-
-      <div class="box">
-        <h2>Day 13 · k-Means &amp; Silhouette</h2>
-        <p><b>k-Means Loop:</b> Pick k centroids → Assign each pt to nearest (Euclidean) → Move centroids to cluster mean → Repeat until unchanged (converged).</p>
-        <p><b>Worksheet Part A:</b> A(3,2), B(3,3), C(5,4), D(7,8), E(9,9), start A &amp; C → Iter1: {A,B} &amp; {C,D,E} → New C1(3,2.5), C2(7,7) → C moves to C1 (2.50&lt;3.61) → Final: <b>{A,B,C}</b>(3.67,3) &amp; <b>{D,E}</b>(8,8.5).</p>
-        <div class="formula">
-          Silhouette: s(i) = (b − a) / max(a, b) &nbsp;&nbsp;Range: [−1, +1]<br>
-          a = avg dist to own cluster | b = avg dist to NEAREST other cluster
-        </div>
-        <p><code>+1</code>=great · <code>0</code>=border · <code>&lt;0</code>=<b>misplaced</b> (closer to other cluster). Never compare Silhouette across raw vs scaled (0.396 raw ignores Frequency std 2.2 vs Monetary 752!).</p>
-      </div>
-
-      <div class="box">
-        <h2>Day 13 · Hierarchical, DBSCAN &amp; Evaluation</h2>
-        <ul>
-          <li><b>Hierarchical (Bottom-Up):</b> Merge closest pair → <b>Dendrogram</b> → cut across long vertical lines for k clusters.</li>
-          <li><b>Linkages:</b> <b>Single</b> (min → <i>chaining effect!</i>) · <b>Complete</b> (max → <i>compact, balanced</i>) · <b>Average</b> (all pairs) · <b>Centroid</b> · <b>Ward</b> (least spread/variance).</li>
-          <li><b>Worksheet Part B (1,2,4,8,13):</b> Single merges 1,2,4,5 → <code>{a,b,c,d}</code> &amp; <code>{e}</code> (chain). Complete merges 1,3,5,12 → <code>{a,b,c}</code> &amp; <code>{d,e}</code>.</li>
-          <li><b>DBSCAN:</b> Core pt = ≥<code>min_samples</code> within <code>eps</code>; lonely = <b>noise</b>. Best for banana shapes &amp; outliers (no k); fails on gapless RFM cloud.</li>
+          <li><b>Hierarchical:</b> Bottom-up merges → <b>Dendrogram</b> (cut long vertical lines for k).</li>
+          <li><b>Linkages:</b> <b>Single</b> (closest → <b>chaining effect!</b> Ex 1,2,4,8,13 → {a,b,c,d}&amp;{e}) · <b>Complete</b> (farthest → <b>compact</b> {a,b,c}&amp;{d,e}) · <b>Average</b> · <b>Centroid</b> · <b>Ward</b> (least variance/spread).</li>
+          <li><b>DBSCAN:</b> Core = ≥<code>min_samples</code> within <code>eps</code>; lonely = <b>noise</b>. Best for <b>banana/odd shapes &amp; outliers</b> (no k); fails on gapless RFM cloud.</li>
         </ul>
         <table>
           <thead><tr><th>Algo</th><th>Needs k?</th><th>Shape</th><th>Outliers</th><th>Scale?</th><th>Size</th></tr></thead>
@@ -335,6 +301,33 @@
           </tbody>
         </table>
         <div class="trap"><b>Cluster Eval:</b> Internal (Silhouette ↑, Inertia ↓, Davies-Bouldin ↓) · External (ARI, Purity, NMI) · <b>4 Business Checks (KEY): Distinct · Stable · Actionable · Sizeable.</b></div>
+      </div>
+
+      <div class="box">
+        <h2>PART 4 · CV, LEAKAGE, TUNING &amp; IMBALANCE (Day 12)</h2>
+        <ul>
+          <li><b>10-Fold Stratified CV:</b> Every fold tested once; report <code>mean ± std</code>; fixed <code>seed</code> (1992). Better than single 70/30 hold-out.</li>
+          <li><b>Leakage Fix (AI Studio):</b> Put <code>Normalize</code> / Impute / SMOTE / Select <b>INSIDE</b> CV Training side → wire <code>pre</code> + Learner <code>mod</code> into <b><code>Group Models</code></b> → <code>Apply Model</code> on Test side.</li>
+          <li><b>3 Sets / Nested CV:</b> Train builds · Validation tunes · Test scores ONCE. Outer loop = honest score; Inner loop = picks settings.</li>
+        </ul>
+        <div class="formula">
+          Nested CV Fits = Grid_Combos × k_inner × k_outer (+ k_outer refits)<br>
+          Ex: 3×3=9 combos × 5 inner × 10 outer = 450 fits (+10 refits)
+        </div>
+        <h3>4 Class Imbalance Tools</h3>
+        <div class="formula">
+          Class Weight: w(c) = n / (2 × count(c)) &nbsp;[pos 768/536=1.433, neg 0.768]<br>
+          SMOTE (INSIDE train fold!): new = a + λ·(b − a), λ∈[0,1]
+        </div>
+        <ul>
+          <li><b>1. Class weights</b> (Recall ↑, Precision ↓, AUC same) · <b>2. Resampling/SMOTE</b> (in-fold only!) · <b>3. Move threshold</b> (no retrain) · <b>4. Better metrics</b> (Recall, P, F1, PR-AUC).</li>
+        </ul>
+        <h3>Feature Selection &amp; Paired t-Test</h3>
+        <ul>
+          <li><b>3 Families (inside CV!):</b> <b>Filter</b> (ANOVA F, chi², gain) · <b>Wrapper</b> (fwd/bwd) · <b>Embedded</b> (L1, tree). Importance = association, NOT causation!</li>
+          <li><b>Paired t-Test (10 folds):</b> <code>t = d̄ / (s / √k)</code>, df=9, crit=<code>2.262</code>. If <code>|t| &lt; 2.262</code> (e.g. 1.20) → <b>"comparable"</b> (no real difference!).</li>
+          <li><b>4 Tasks:</b> Classif (category) · Regr (number) · Cluster (no label) · ARM (baskets).</li>
+        </ul>
       </div>
     </div>
   </div>
