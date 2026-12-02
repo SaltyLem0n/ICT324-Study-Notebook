@@ -13,6 +13,11 @@ class DataQuestApp {
     this.activeQuizDay = "ALL";
     this.nbDatasetKey = "weather";
     this.kmPresetKey = "worksheet";
+    this.kmMode = "hand"; // "hand" | "solve"
+    this.kmCurrentData = null;
+    this.kmIterIndex = 0;
+    this.kmStep1Done = false;
+    this.kmStep2Done = false;
     this.progress = this.loadProgress();
 
     this.nbDatasets = {
@@ -79,6 +84,37 @@ class DataQuestApp {
           { id: "F", x: 4.5, y: 5 }
         ],
         centroids: [{ x: 1, y: 1 }, { x: 5, y: 7 }]
+      },
+      mock1: {
+        points: [
+          { id: "P1", x: 1, y: 1 },
+          { id: "P2", x: 1, y: 3 },
+          { id: "P3", x: 3, y: 2 },
+          { id: "P4", x: 7, y: 7 },
+          { id: "P5", x: 9, y: 7 }
+        ],
+        centroids: [{ x: 1, y: 1 }, { x: 3, y: 2 }]
+      },
+      mock2: {
+        points: [
+          { id: "A", x: 0, y: 0 },
+          { id: "B", x: 2, y: 0 },
+          { id: "C", x: 4, y: 2 },
+          { id: "D", x: 8, y: 6 },
+          { id: "E", x: 8, y: 8 }
+        ],
+        centroids: [{ x: 0, y: 0 }, { x: 4, y: 2 }]
+      },
+      mock3: {
+        points: [
+          { id: "A", x: 1, y: 2 },
+          { id: "B", x: 2, y: 1 },
+          { id: "C", x: 2, y: 3 },
+          { id: "D", x: 6, y: 6 },
+          { id: "E", x: 7, y: 5 },
+          { id: "F", x: 8, y: 7 }
+        ],
+        centroids: [{ x: 1, y: 2 }, { x: 6, y: 6 }]
       }
     };
   }
@@ -392,14 +428,41 @@ class DataQuestApp {
     this.updateSigmoidLab();
     this.updateTTestLab();
 
-    // Lab 6: Clustering
+    // Lab 6: Clustering (k-Means by Hand + Full Solver + Hierarchical)
+    const setKmMode = mode => {
+      this.kmMode = mode;
+      document.getElementById("km-mode-hand")?.classList.toggle("active", mode === "hand");
+      document.getElementById("km-mode-solve")?.classList.toggle("active", mode === "solve");
+      const handStage = document.getElementById("km-hand-stage");
+      const solveOut = document.getElementById("km-output");
+      if (handStage) handStage.hidden = mode !== "hand";
+      if (solveOut) solveOut.hidden = mode !== "solve";
+      this.updateKMeansLab();
+    };
+    document.getElementById("km-mode-hand")?.addEventListener("click", () => setKmMode("hand"));
+    document.getElementById("km-mode-solve")?.addEventListener("click", () => setKmMode("solve"));
+
     document.querySelectorAll("[data-km-preset]").forEach(btn => {
       btn.addEventListener("click", () => {
         this.kmPresetKey = btn.dataset.kmPreset;
         document.querySelectorAll("[data-km-preset]").forEach(b => b.classList.toggle("active", b === btn));
-        this.updateKMeansLab();
+        this.loadKMeansDataset(this.kmPresets[this.kmPresetKey]);
       });
     });
+
+    document.getElementById("km-random-btn")?.addEventListener("click", () => {
+      document.querySelectorAll("[data-km-preset]").forEach(b => b.classList.remove("active"));
+      this.loadKMeansDataset(this.generateRandomKMeans());
+    });
+
+    document.getElementById("km-apply-custom")?.addEventListener("click", () => {
+      const parsed = this.parseCustomKMeans();
+      if (parsed) {
+        document.querySelectorAll("[data-km-preset]").forEach(b => b.classList.remove("active"));
+        this.loadKMeansDataset(parsed);
+      }
+    });
+
     document.querySelectorAll("[data-hc-preset]").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-hc-preset]").forEach(b => b.classList.toggle("active", b === btn));
@@ -408,7 +471,7 @@ class DataQuestApp {
       });
     });
     document.getElementById("hc-input")?.addEventListener("input", () => this.updateHierarchicalLab());
-    this.updateKMeansLab();
+    this.loadKMeansDataset(this.kmPresets[this.kmPresetKey]);
     this.updateHierarchicalLab();
   }
 
@@ -610,52 +673,314 @@ F1        = 2 · P · R / (P + R) = ${pct(m.f1)}   |   FPR = ${m.FP}/(${m.FP}+${
       `Verdict: ${r.verdict}`;
   }
 
-  updateKMeansLab() {
-    const preset = this.kmPresets[this.kmPresetKey];
-    const res = DataMiningEngine.runKMeans2D(preset.points, preset.centroids);
+  parseNumOrFrac(raw) {
+    const s = String(raw ?? "").trim();
+    if (!s) return NaN;
+    if (s.includes("/")) {
+      const [num, den] = s.split("/").map(Number);
+      if (Number.isFinite(num) && Number.isFinite(den) && den !== 0) return num / den;
+      return NaN;
+    }
+    return Number(s);
+  }
 
-    // Build SVG scatter plot
-    const w = 380, h = 250, pad = 34;
+  generateRandomKMeans() {
+    const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const bx = rand(1, 3), by = rand(1, 3);
+    const tx = rand(7, 9), ty = rand(6, 9);
+    const pts = [
+      { id: "A", x: bx, y: by },
+      { id: "B", x: bx + rand(0, 1), y: by + rand(1, 2) },
+      { id: "C", x: bx + 2, y: by + rand(1, 2) },
+      { id: "D", x: tx - rand(0, 1), y: ty - rand(0, 1) },
+      { id: "E", x: tx + rand(0, 1), y: ty + rand(0, 1) }
+    ];
+    return {
+      points: pts,
+      centroids: [{ x: pts[0].x, y: pts[0].y }, { x: pts[2].x, y: pts[2].y }]
+    };
+  }
+
+  parseCustomKMeans() {
+    const rawPts = (document.getElementById("km-custom-pts")?.value || "").trim().split("\n").filter(Boolean);
+    const points = [];
+    rawPts.forEach((line, idx) => {
+      const [idPart, coordPart] = line.includes(":") ? line.split(":") : [String.fromCharCode(65 + idx), line];
+      const [x, y] = (coordPart || "").split(",").map(v => Number(v.trim()));
+      if (Number.isFinite(x) && Number.isFinite(y)) {
+        points.push({ id: idPart.trim() || `P${idx + 1}`, x, y });
+      }
+    });
+    const parsePair = str => {
+      const [x, y] = String(str || "").split(",").map(v => Number(v.trim()));
+      return (Number.isFinite(x) && Number.isFinite(y)) ? { x, y } : null;
+    };
+    const c1 = parsePair(document.getElementById("km-custom-c1")?.value);
+    const c2 = parsePair(document.getElementById("km-custom-c2")?.value);
+    if (points.length < 3 || !c1 || !c2) return null;
+    return { points, centroids: [c1, c2] };
+  }
+
+  loadKMeansDataset(dataset) {
+    this.kmCurrentData = {
+      points: dataset.points.map(p => ({ ...p })),
+      centroids: dataset.centroids.map(c => ({ ...c }))
+    };
+    this.kmIterIndex = 0;
+    this.kmStep1Done = false;
+    this.kmStep2Done = false;
+
+    const ptsEl = document.getElementById("km-custom-pts");
+    const c1El = document.getElementById("km-custom-c1");
+    const c2El = document.getElementById("km-custom-c2");
+    if (ptsEl) ptsEl.value = this.kmCurrentData.points.map(p => `${p.id}: ${p.x}, ${p.y}`).join("\n");
+    if (c1El) c1El.value = `${this.kmCurrentData.centroids[0].x}, ${this.kmCurrentData.centroids[0].y}`;
+    if (c2El) c2El.value = `${this.kmCurrentData.centroids[1].x}, ${this.kmCurrentData.centroids[1].y}`;
+    this.updateKMeansLab();
+  }
+
+  renderKMeansSVG(preset, res, activeIt) {
+    const w = 380, h = 240, pad = 34;
     const xs = preset.points.map(p => p.x);
     const ys = preset.points.map(p => p.y);
-    const maxX = Math.max(...xs) + 1.5;
-    const maxY = Math.max(...ys) + 1.5;
+    const maxX = Math.max(...xs, 6) + 1.5;
+    const maxY = Math.max(...ys, 6) + 1.5;
     const sx = x => pad + (x / maxX) * (w - pad * 1.6);
     const sy = y => h - pad - (y / maxY) * (h - pad * 1.6);
 
     const colors = { 1: "#ffb3c1", 2: "#95e8c8" };
-    let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="240" role="img" aria-label="k-Means 2D scatter plot">`;
+    const showAssigned = this.kmMode === "solve" || this.kmStep1Done;
+    const displayAssignments = this.kmMode === "solve" ? res.finalAssignments : activeIt.assignments;
+    const displayCentroids = this.kmMode === "solve"
+      ? res.finalCentroids
+      : (this.kmStep2Done ? activeIt.newCentroids : activeIt.startCentroids);
+
+    let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="230" role="img" aria-label="k-Means 2D scatter plot">`;
     svg += `<line x1="${pad}" y1="${h - pad}" x2="${w - 15}" y2="${h - pad}" stroke="#41395c" stroke-width="1.5"/>`;
     svg += `<line x1="${pad}" y1="${h - pad}" x2="${pad}" y2="15" stroke="#41395c" stroke-width="1.5"/>`;
 
-    res.finalAssignments.forEach(pt => {
+    displayAssignments.forEach(pt => {
       const cx = sx(pt.x), cy = sy(pt.y);
-      svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="${colors[pt.cluster]}" />`;
+      const fill = showAssigned ? colors[pt.cluster] : "#cbb9ff";
+      svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="${fill}" />`;
       svg += `<text x="${cx + 9}" y="${cy + 4}" fill="#f4f0fb" font-size="11" font-family="JetBrains Mono,monospace">${pt.id}(${pt.x},${pt.y})</text>`;
     });
-    res.finalCentroids.forEach(c => {
+    displayCentroids.forEach((c, idx) => {
       const cx = sx(c.x), cy = sy(c.y);
-      svg += `<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="none" stroke="#ffe69a" stroke-width="2.2" transform="rotate(45 ${cx} ${cy})"/>`;
-      svg += `<text x="${cx - 18}" y="${cy - 10}" fill="#ffe69a" font-size="10" font-family="JetBrains Mono,monospace">C${c.cluster}(${c.x.toFixed(2)},${c.y.toFixed(2)})</text>`;
+      svg += `<rect x="${cx - 5.5}" y="${cy - 5.5}" width="11" height="11" fill="none" stroke="#ffe69a" stroke-width="2.2" transform="rotate(45 ${cx} ${cy})"/>`;
+      svg += `<text x="${cx - 18}" y="${cy - 10}" fill="#ffe69a" font-size="10" font-family="JetBrains Mono,monospace">C${idx + 1}(${Number(c.x).toFixed(2).replace(/\.00$/, "")},${Number(c.y).toFixed(2).replace(/\.00$/, "")})</text>`;
     });
     svg += `</svg>`;
-    document.getElementById("km-svg").innerHTML = svg;
+    const svgEl = document.getElementById("km-svg");
+    if (svgEl) svgEl.innerHTML = svg;
+  }
 
+  updateKMeansLab() {
+    const preset = this.kmCurrentData || this.kmPresets[this.kmPresetKey];
+    const res = DataMiningEngine.runKMeans2D(preset.points, preset.centroids);
+    const activeIt = res.iterations[Math.min(this.kmIterIndex, res.iterations.length - 1)];
+
+    this.renderKMeansSVG(preset, res, activeIt);
+
+    // Auto-solution full text log (with BOTH d² and d!)
     let log = "";
     res.iterations.forEach(it => {
       log += `--- Iteration ${it.iteration} ---\n`;
       log += `Start centroids: C1(${it.startCentroids[0].x.toFixed(2)}, ${it.startCentroids[0].y.toFixed(2)}), C2(${it.startCentroids[1].x.toFixed(2)}, ${it.startCentroids[1].y.toFixed(2)})\n`;
       it.assignments.forEach(a => {
-        log += `  ${a.id}(${a.x},${a.y}): d1=${a.distances[0].toFixed(2)}, d2=${a.distances[1].toFixed(2)} → Cluster ${a.cluster}\n`;
+        const d1sq = Math.pow(a.distances[0], 2);
+        const d2sq = Math.pow(a.distances[1], 2);
+        log += `  ${a.id}(${a.x},${a.y}): d1²=${d1sq.toFixed(2)} (d=${a.distances[0].toFixed(2)}), d2²=${d2sq.toFixed(2)} (d=${a.distances[1].toFixed(2)}) → C${a.cluster}\n`;
       });
       log += `New centroids: C1(${it.newCentroids[0].x.toFixed(2)}, ${it.newCentroids[0].y.toFixed(2)}) {${(it.newCentroids[0].members || []).join(",")}} | C2(${it.newCentroids[1].x.toFixed(2)}, ${it.newCentroids[1].y.toFixed(2)}) {${(it.newCentroids[1].members || []).join(",")}}\n\n`;
     });
-    log += `Converged: ${res.converged ? "YES (assignments stopped changing)" : "NO"}\n`;
+    log += `Converged: ${res.converged ? "YES (no point changed cluster)" : "NO"}\n`;
     log += `Silhouette Scores (avg = ${res.avgSilhouette.toFixed(2)}):\n`;
     res.silhouettes.forEach(s => {
       log += `  ${s.id} (C${s.cluster}): a=${s.a.toFixed(2)}, b=${s.b.toFixed(2)} → s = ${s.s.toFixed(2)}\n`;
     });
     document.getElementById("km-output").textContent = log;
+
+    if (this.kmMode === "hand") {
+      this.renderKMeansByHand(res, activeIt);
+    }
+  }
+
+  renderKMeansByHand(res, it) {
+    const stage = document.getElementById("km-hand-stage");
+    if (!stage) return;
+    const c1 = it.startCentroids[0];
+    const c2 = it.startCentroids[1];
+    const fmt = v => Number(v.toFixed(2)).toString();
+    const isFinalCheck = this.kmIterIndex === res.iterations.length - 1;
+
+    const rowsHtml = it.assignments.map((a, idx) => `
+      <tr>
+        <td><strong>${a.id}</strong>(${a.x},${a.y})</td>
+        <td><input type="text" inputmode="decimal" class="km-mini-input" id="km-d1-${idx}" placeholder="d1²"></td>
+        <td><input type="text" inputmode="decimal" class="km-mini-input" id="km-d2-${idx}" placeholder="d2²"></td>
+        <td>
+          <select class="km-pick-select" id="km-cl-${idx}">
+            <option value="">?</option>
+            <option value="1">C1</option>
+            <option value="2">C2</option>
+          </select>
+        </td>
+      </tr>
+    `).join("");
+
+    stage.innerHTML = `
+      <div class="km-hand-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem">
+          <span class="tag cyan">Iteration ${it.iteration} of ${res.iterations.length}</span>
+          <span class="tag amber">C1(${fmt(c1.x)}, ${fmt(c1.y)}) · C2(${fmt(c2.x)}, ${fmt(c2.y)})</span>
+        </div>
+        <p class="muted" style="font-size:.86rem;margin:.45rem 0">
+          <strong>Step 1 · Assign Points:</strong> Compute squared distances <code>d² = (x−cx)² + (y−cy)²</code> (no √ needed!) and pick the nearer cluster.
+        </p>
+        <div class="table-wrap">
+          <table class="km-hand-table">
+            <thead><tr><th>Point</th><th>d1² to C1</th><th>d2² to C2</th><th>Cluster</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem">
+          <button type="button" class="small primary" id="km-check-s1">Check Step 1</button>
+          <button type="button" class="small" id="km-fill-s1">Fill / Hint Step 1</button>
+        </div>
+        <div id="km-s1-msg" style="margin-top:.55rem;font-size:.88rem"></div>
+      </div>
+
+      <div class="km-hand-card" id="km-step2-card">
+        <p class="muted" style="font-size:.86rem;margin:0 0 .5rem">
+          <strong>Step 2 · Move Centroids (Means):</strong> Average the x and y coordinates of each cluster (decimals like <code>1.67</code> or fractions like <code>5/3</code> both work!).
+        </p>
+        <div class="grid-2" style="gap:.6rem">
+          <div>
+            <label>New C1 (x, y)</label>
+            <div style="display:flex;gap:.4rem">
+              <input type="text" class="km-mini-input" id="km-nc1-x" placeholder="x">
+              <input type="text" class="km-mini-input" id="km-nc1-y" placeholder="y">
+            </div>
+          </div>
+          <div>
+            <label>New C2 (x, y)</label>
+            <div style="display:flex;gap:.4rem">
+              <input type="text" class="km-mini-input" id="km-nc2-x" placeholder="x">
+              <input type="text" class="km-mini-input" id="km-nc2-y" placeholder="y">
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.65rem;align-items:center">
+          <button type="button" class="small primary" id="km-check-s2">Check Centroids</button>
+          <button type="button" class="small" id="km-fill-s2">Fill / Hint Step 2</button>
+          ${!isFinalCheck
+            ? `<button type="button" class="small mint-btn" id="km-next-iter" ${this.kmStep2Done ? "" : "disabled"}>Next Iteration (${it.iteration + 1}) →</button>`
+            : `<button type="button" class="small" id="km-restart-iter">↻ Restart Iteration 1</button>`}
+        </div>
+        <div id="km-s2-msg" style="margin-top:.55rem;font-size:.88rem"></div>
+      </div>
+    `;
+
+    const checkStep1 = () => {
+      let allOk = true;
+      it.assignments.forEach((a, idx) => {
+        const exp1 = Math.pow(a.distances[0], 2);
+        const exp2 = Math.pow(a.distances[1], 2);
+        const i1 = document.getElementById(`km-d1-${idx}`);
+        const i2 = document.getElementById(`km-d2-${idx}`);
+        const sel = document.getElementById(`km-cl-${idx}`);
+
+        const v1 = this.parseNumOrFrac(i1.value);
+        const v2 = this.parseNumOrFrac(i2.value);
+        const ok1 = Number.isFinite(v1) && Math.abs(v1 - exp1) <= 0.08;
+        const ok2 = Number.isFinite(v2) && Math.abs(v2 - exp2) <= 0.08;
+        const okC = Number(sel.value) === a.cluster;
+
+        i1.classList.toggle("ok", ok1); i1.classList.toggle("err", !ok1);
+        i2.classList.toggle("ok", ok2); i2.classList.toggle("err", !ok2);
+        sel.classList.toggle("ok", okC); sel.classList.toggle("err", !okC);
+        if (!ok1 || !ok2 || !okC) allOk = false;
+      });
+
+      const msg = document.getElementById("km-s1-msg");
+      if (allOk) {
+        this.kmStep1Done = true;
+        this.renderKMeansSVG(this.kmCurrentData || this.kmPresets[this.kmPresetKey], res, it);
+        const m1 = (it.newCentroids[0].members || []).join(", ");
+        const m2 = (it.newCentroids[1].members || []).join(", ");
+        msg.innerHTML = `<div class="explain-box ok"><strong>Step 1 Correct!</strong> C1 = {${m1}}, C2 = {${m2}}.${isFinalCheck ? " <strong>No point changed cluster — CONVERGED!</strong>" : " Now compute the new centroids in Step 2!"}</div>`;
+      } else {
+        msg.innerHTML = `<div class="explain-box err">Some values are off (highlighted in red). Remember: <code>d² = (x − cx)² + (y − cy)²</code>, then pick the smaller one.</div>`;
+      }
+    };
+
+    const fillStep1 = () => {
+      it.assignments.forEach((a, idx) => {
+        document.getElementById(`km-d1-${idx}`).value = fmt(Math.pow(a.distances[0], 2));
+        document.getElementById(`km-d2-${idx}`).value = fmt(Math.pow(a.distances[1], 2));
+        document.getElementById(`km-cl-${idx}`).value = String(a.cluster);
+      });
+      checkStep1();
+    };
+
+    const checkStep2 = () => {
+      const nc1 = it.newCentroids[0];
+      const nc2 = it.newCentroids[1];
+      const fields = [
+        { el: document.getElementById("km-nc1-x"), exp: nc1.x },
+        { el: document.getElementById("km-nc1-y"), exp: nc1.y },
+        { el: document.getElementById("km-nc2-x"), exp: nc2.x },
+        { el: document.getElementById("km-nc2-y"), exp: nc2.y }
+      ];
+      let allOk = true;
+      fields.forEach(f => {
+        const val = this.parseNumOrFrac(f.el.value);
+        const ok = Number.isFinite(val) && Math.abs(val - f.exp) <= 0.04;
+        f.el.classList.toggle("ok", ok);
+        f.el.classList.toggle("err", !ok);
+        if (!ok) allOk = false;
+      });
+      const msg = document.getElementById("km-s2-msg");
+      if (allOk) {
+        this.kmStep2Done = true;
+        this.renderKMeansSVG(this.kmCurrentData || this.kmPresets[this.kmPresetKey], res, it);
+        const nextBtn = document.getElementById("km-next-iter");
+        if (nextBtn) nextBtn.disabled = false;
+        msg.innerHTML = isFinalCheck
+          ? `<div class="explain-box ok"><strong>🎉 k-Means Converged!</strong> Final C1(${fmt(nc1.x)}, ${fmt(nc1.y)}) = {${(nc1.members || []).join(", ")}} &amp; Final C2(${fmt(nc2.x)}, ${fmt(nc2.y)}) = {${(nc2.members || []).join(", ")}}. Average Silhouette = ${res.avgSilhouette.toFixed(2)}.</div>`
+          : `<div class="explain-box ok"><strong>Centroids Correct!</strong> New C1(${fmt(nc1.x)}, ${fmt(nc1.y)}) and C2(${fmt(nc2.x)}, ${fmt(nc2.y)}). Click <strong>Next Iteration →</strong> to check if any point moves!</div>`;
+      } else {
+        msg.innerHTML = `<div class="explain-box err">Check your cluster means! Sum x's and divide by cluster count (fractions like <code>5/3</code> are accepted).</div>`;
+      }
+    };
+
+    const fillStep2 = () => {
+      document.getElementById("km-nc1-x").value = fmt(it.newCentroids[0].x);
+      document.getElementById("km-nc1-y").value = fmt(it.newCentroids[0].y);
+      document.getElementById("km-nc2-x").value = fmt(it.newCentroids[1].x);
+      document.getElementById("km-nc2-y").value = fmt(it.newCentroids[1].y);
+      checkStep2();
+    };
+
+    document.getElementById("km-check-s1")?.addEventListener("click", checkStep1);
+    document.getElementById("km-fill-s1")?.addEventListener("click", fillStep1);
+    document.getElementById("km-check-s2")?.addEventListener("click", checkStep2);
+    document.getElementById("km-fill-s2")?.addEventListener("click", fillStep2);
+    document.getElementById("km-next-iter")?.addEventListener("click", () => {
+      if (this.kmIterIndex < res.iterations.length - 1) {
+        this.kmIterIndex++;
+        this.kmStep1Done = false;
+        this.kmStep2Done = false;
+        this.updateKMeansLab();
+      }
+    });
+    document.getElementById("km-restart-iter")?.addEventListener("click", () => {
+      this.kmIterIndex = 0;
+      this.kmStep1Done = false;
+      this.kmStep2Done = false;
+      this.updateKMeansLab();
+    });
   }
 
   updateHierarchicalLab() {

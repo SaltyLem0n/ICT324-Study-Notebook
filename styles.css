@@ -495,6 +495,41 @@ th {
   justify-content: center;
 }
 
+/* Interactive k-Means By Hand Table */
+.km-hand-card {
+  background: var(--paper-raised);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: .9rem 1rem;
+  margin-bottom: .8rem;
+}
+.km-hand-table {
+  min-width: 0 !important;
+  width: 100%;
+  margin: .45rem 0;
+}
+.km-hand-table th, .km-hand-table td {
+  padding: .38rem .32rem;
+  vertical-align: middle;
+  font-size: .86rem;
+}
+.km-mini-input {
+  width: 72px !important;
+  padding: .34rem .42rem !important;
+  font-family: var(--font-mono);
+  font-size: 14px !important;
+  text-align: center;
+}
+.km-mini-input.ok { border-color: var(--mint) !important; background: #162c25 !important; }
+.km-mini-input.err { border-color: var(--coral-err) !important; background: #341b24 !important; }
+.km-pick-select {
+  width: 68px !important;
+  padding: .34rem .3rem !important;
+  font-size: 14px !important;
+}
+.km-pick-select.ok { border-color: var(--mint) !important; background: #162c25 !important; }
+.km-pick-select.err { border-color: var(--coral-err) !important; background: #341b24 !important; }
+
 /* Dot-grid Scratchpad */
 #scratchpad-canvas {
   width: 100%;

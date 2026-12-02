@@ -93,7 +93,7 @@
         <button type="button" class="lab-tab" data-lab="entropy">3. Entropy &amp; Info Gain (Day 10/11)</button>
         <button type="button" class="lab-tab" data-lab="nb">4. Naïve Bayes + Laplace (Day 10/11)</button>
         <button type="button" class="lab-tab" data-lab="eval">5. k-NN Scale, Nested CV &amp; t-Test (Day 10/12)</button>
-        <button type="button" class="lab-tab" data-lab="cluster">6. k-Means, Silhouette &amp; Hierarchical (Day 13)</button>
+        <button type="button" class="lab-tab" data-lab="cluster">6. k-Means by Hand &amp; Hierarchical (Day 13)</button>
       </div>
 
       <!-- LAB 1: RFM -->
@@ -259,23 +259,56 @@ rainy: 3, 2</textarea>
         </div>
       </div>
 
-      <!-- LAB 6: CLUSTERING (k-MEANS + SILHOUETTE + HIERARCHICAL 1D) -->
+      <!-- LAB 6: CLUSTERING (k-MEANS BY HAND + SILHOUETTE + HIERARCHICAL 1D) -->
       <div id="lab-cluster" class="lab-pane panel" hidden>
-        <div class="note-kicker">Day 13 + Exercise Worksheet · Unsupervised Clustering</div>
-        <h2>2D k-Means + Silhouette &amp; 1D Hierarchical Linkage Solver</h2>
+        <div class="note-kicker">Day 13 + Exam Part 1B · No-Calculator Practice</div>
+        <h2>k-Means by Hand (Step-by-Step) &amp; Hierarchical Solver</h2>
+
+        <div style="display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.75rem;align-items:center">
+          <button type="button" class="small active" id="km-mode-hand">✍️ Practice By Hand (Step-by-Step)</button>
+          <button type="button" class="small" id="km-mode-solve">⚡ Full Auto-Solution &amp; Silhouette</button>
+          <button type="button" class="small mint-btn" id="km-random-btn">🎲 Random No-Calc Problem</button>
+        </div>
+
+        <div class="lab-selector" style="margin-bottom:.75rem">
+          <button type="button" class="small active" data-km-preset="worksheet">Day 13 Worksheet (5 pts)</button>
+          <button type="button" class="small" data-km-preset="slide9">Slide 9 &amp; 12 (6 pts)</button>
+          <button type="button" class="small" data-km-preset="mock1">Mock V1 · P1B (5 pts)</button>
+          <button type="button" class="small" data-km-preset="mock2">Mock V2 · P1B (5 pts)</button>
+          <button type="button" class="small" data-km-preset="mock3">Mock V3 · P1B (6 pts)</button>
+        </div>
+
+        <details id="km-custom-box" style="margin-bottom:.9rem;background:var(--paper-raised);border:1.5px solid var(--line);border-radius:12px;padding:.65rem .9rem">
+          <summary style="cursor:pointer;font-family:var(--font-note);color:var(--butter)">✏️ Custom Points &amp; Starting Centroids (tap to edit)</summary>
+          <div class="grid-2" style="margin-top:.65rem">
+            <div>
+              <label for="km-custom-pts">Points (one per line: <code>ID: x, y</code>)</label>
+              <textarea id="km-custom-pts" rows="5" class="notebook-textarea">A: 3, 2
+B: 3, 3
+C: 5, 4
+D: 7, 8
+E: 9, 9</textarea>
+            </div>
+            <div>
+              <label for="km-custom-c1">Start Centroid C1 (<code>x, y</code>)</label>
+              <input id="km-custom-c1" type="text" value="3, 2">
+              <label for="km-custom-c2" style="margin-top:.55rem">Start Centroid C2 (<code>x, y</code>)</label>
+              <input id="km-custom-c2" type="text" value="5, 4">
+              <button type="button" class="small primary" id="km-apply-custom" style="margin-top:.7rem">Load Custom k-Means</button>
+            </div>
+          </div>
+        </details>
+
         <div class="grid-2">
           <div>
-            <h3>Part A · 2D k-Means &amp; Silhouette Score</h3>
-            <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem">
-              <button type="button" class="small active" data-km-preset="worksheet">Day 13 Worksheet Part A (5 pts, A &amp; C)</button>
-              <button type="button" class="small" data-km-preset="slide9">Day 13 Slide 9 &amp; 12 (6 pts, A &amp; D)</button>
-            </div>
+            <h3 style="margin-top:0">Part A · 2D k-Means by Hand (Use <code>d²</code> — No √ Needed!)</h3>
             <div class="svg-stage" id="km-svg"></div>
-            <div id="km-output" class="step-box"></div>
+            <div id="km-hand-stage" style="margin-top:.85rem"></div>
+            <div id="km-output" class="step-box" hidden></div>
           </div>
 
           <div>
-            <h3>Part B · 1D Hierarchical Clustering (Single vs Complete)</h3>
+            <h3 style="margin-top:0">Part B · 1D Hierarchical Clustering (Single vs Complete)</h3>
             <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem">
               <button type="button" class="small active" data-hc-preset="worksheet">Worksheet Part B: 1, 2, 4, 8, 13</button>
               <button type="button" class="small" data-hc-preset="slide20">Slide 20: 1, 2, 6, 8, 15</button>
